@@ -11,7 +11,10 @@ import datetime
 import urllib.request
 import urllib.parse
 from urllib.parse import urlsplit
-import qrcode
+try:
+    import qrcode
+except ImportError:
+    qrcode = None
 from werkzeug.utils import secure_filename
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadTimeSignature, BadSignature
 from flask import (
@@ -82,17 +85,19 @@ def generate_pix_payload(key: str, name: str, city: str, amount: float, txid: st
 
 def generate_pix_qr_base64(payload: str) -> str:
     """Gera um QR Code PNG em base64 localmente com altíssima nitidez sem depender de APIs externas."""
-    try:
-        qr = qrcode.QRCode(box_size=8, border=2)
-        qr.add_data(payload)
-        qr.make(fit=True)
-        img = qr.make_image(fill_color="black", back_color="white")
-        buf = io.BytesIO()
-        img.save(buf, format="PNG")
-        b64 = base64.b64encode(buf.getvalue()).decode('utf-8')
-        return f"data:image/png;base64,{b64}"
-    except Exception:
-        return f"https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data={urllib.parse.quote(payload)}"
+    if qrcode is not None:
+        try:
+            qr = qrcode.QRCode(box_size=8, border=2)
+            qr.add_data(payload)
+            qr.make(fit=True)
+            img = qr.make_image(fill_color="black", back_color="white")
+            buf = io.BytesIO()
+            img.save(buf, format="PNG")
+            b64 = base64.b64encode(buf.getvalue()).decode('utf-8')
+            return f"data:image/png;base64,{b64}"
+        except Exception:
+            pass
+    return f"https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data={urllib.parse.quote(payload)}"
 
 @app.context_processor
 def inject_pix_config():

@@ -115,9 +115,6 @@
                 </div>
 
                 <div class="mb-4">
-                    {% if product.old_price %}
-                        <div class="price-old mb-1">De R$ {{ "%.2f"|format(product.old_price)|replace('.', ',') }}</div>
-                    {% endif %}
                     <div class="d-flex align-items-baseline gap-2">
                         <span class="text-secondary">R$</span>
                         <span class="display-4 fw-black text-white glow-blue">{{ "%.2f"|format(product.price)|replace('.', ',') }}</span>

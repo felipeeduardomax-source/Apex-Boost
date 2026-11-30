@@ -1,14 +1,17 @@
 import os
 import re
+import io
 import json
 import uuid
 import random
 import secrets
+import base64
 import hashlib
 import datetime
 import urllib.request
 import urllib.parse
 from urllib.parse import urlsplit
+import qrcode
 from werkzeug.utils import secure_filename
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadTimeSignature, BadSignature
 from flask import (
@@ -76,6 +79,20 @@ def generate_pix_payload(key: str, name: str, city: str, amount: float, txid: st
     payload_raw = f"000201{merchant_account}{mcc}{currency}{amount_field}{country}{name_field}{city_field}{field62}6304"
     checksum = crc16_ccitt(payload_raw)
     return payload_raw + checksum
+
+def generate_pix_qr_base64(payload: str) -> str:
+    """Gera um QR Code PNG em base64 localmente com altíssima nitidez sem depender de APIs externas."""
+    try:
+        qr = qrcode.QRCode(box_size=8, border=2)
+        qr.add_data(payload)
+        qr.make(fit=True)
+        img = qr.make_image(fill_color="black", back_color="white")
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        b64 = base64.b64encode(buf.getvalue()).decode('utf-8')
+        return f"data:image/png;base64,{b64}"
+    except Exception:
+        return f"https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data={urllib.parse.quote(payload)}"
 
 @app.context_processor
 def inject_pix_config():
@@ -1412,10 +1429,10 @@ def checkout():
                     PIX_CONFIG['key'], PIX_CONFIG['name'], PIX_CONFIG['city'],
                     total, f"APX{int(round(total * 100))}"
                 )
-                pix_qr_url = f"https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data={urllib.parse.quote(pix_payload)}"
+                pix_qr_b64 = generate_pix_qr_base64(pix_payload)
                 return render_template('checkout.html', cart_items=cart_items, subtotal=subtotal,
                                        discount_amount=discount_amount, total=total, coupon_code=coupon_code,
-                                       pix_payload=pix_payload, pix_qr_url=pix_qr_url)
+                                       pix_payload=pix_payload, pix_qr_b64=pix_qr_b64)
 
             existing_user = conn.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
             if existing_user:
@@ -1473,7 +1490,7 @@ def checkout():
         PIX_CONFIG['key'], PIX_CONFIG['name'], PIX_CONFIG['city'],
         total, f"APX{int(round(total * 100))}"
     )
-    pix_qr_url = f"https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data={urllib.parse.quote(pix_payload)}"
+    pix_qr_b64 = generate_pix_qr_base64(pix_payload)
 
     return render_template(
         'checkout.html',
@@ -1484,7 +1501,7 @@ def checkout():
         coupon_code=coupon_code,
         total=total,
         pix_payload=pix_payload,
-        pix_qr_url=pix_qr_url
+        pix_qr_b64=pix_qr_b64
     )
 
 @app.route('/webhook/mercadopago', methods=['POST'])
@@ -1684,11 +1701,44 @@ def admin_dashboard():
             SELECT o.*, u.name as user_name, u.email as user_email
             FROM orders o
             LEFT JOIN users u ON o.user_id = u.id
-            ORDER BY o.id DESC LIMIT 25
+            ORDER BY o.id DESC LIMIT 40
+        """).fetchall()
+
+        # Vendas de Hoje
+        today_iso = datetime.date.today().isoformat()
+        sales_today_row = conn.execute("""
+            SELECT COALESCE(SUM(total), 0) as total, COUNT(*) as cnt 
+            FROM orders 
+            WHERE status = 'PAGO' AND (created_at LIKE ? OR date(created_at) = ?)
+        """, (f"{today_iso}%", today_iso)).fetchone()
+        sales_today = float(sales_today_row['total']) if sales_today_row and sales_today_row['total'] is not None else 0.0
+        orders_today = sales_today_row['cnt'] if sales_today_row else 0
+
+        # Licenças e HWID
+        total_licenses_row = conn.execute("SELECT COUNT(*) as cnt FROM order_items WHERE license_key IS NOT NULL").fetchone()
+        total_licenses = total_licenses_row['cnt'] if total_licenses_row else 0
+
+        recent_licenses = conn.execute("""
+            SELECT oi.*, p.name as prod_name, o.order_code, o.customer_name, o.customer_email, o.created_at as order_date
+            FROM order_items oi
+            JOIN orders o ON oi.order_id = o.id
+            JOIN products p ON oi.product_id = p.id
+            ORDER BY oi.id DESC LIMIT 40
+        """).fetchall()
+
+        # Clientes com estatísticas de compra
+        customers_with_stats = conn.execute("""
+            SELECT u.id, u.name, u.email, u.is_admin, u.created_at,
+                   COUNT(o.id) as orders_count,
+                   COALESCE(SUM(CASE WHEN o.status = 'PAGO' THEN o.total ELSE 0 END), 0) as total_spent
+            FROM users u
+            LEFT JOIN orders o ON u.id = o.user_id
+            GROUP BY u.id, u.name, u.email, u.is_admin, u.created_at
+            ORDER BY total_spent DESC, u.id DESC LIMIT 50
         """).fetchall()
 
         products = conn.execute("SELECT * FROM products ORDER BY id ASC").fetchall()
-        users = conn.execute("SELECT id, name, email, is_admin, created_at FROM users ORDER BY id DESC LIMIT 25").fetchall()
+        users = conn.execute("SELECT id, name, email, is_admin, created_at FROM users ORDER BY id DESC LIMIT 50").fetchall()
         coupons = conn.execute("SELECT * FROM coupons ORDER BY id DESC").fetchall()
     finally:
         conn.close()
@@ -1698,6 +1748,8 @@ def admin_dashboard():
     return render_template(
         'admin.html',
         total_sales=total_sales,
+        sales_today=sales_today,
+        orders_today=orders_today,
         total_orders=total_orders,
         paid_orders=paid_orders,
         ticket_medio=ticket_medio,
@@ -1706,12 +1758,73 @@ def admin_dashboard():
         sales_by_product=sales_by_product,
         total_users=total_users,
         total_products=total_products,
+        total_licenses=total_licenses,
         recent_orders=recent_orders,
+        recent_licenses=recent_licenses,
+        customers_with_stats=customers_with_stats,
         products=products,
         users=users,
         coupons=coupons,
         db_backend=db_backend
     )
+
+@app.route('/admin/update-pix', methods=['POST'])
+def admin_update_pix():
+    if not is_admin_session():
+        flash('Acesso restrito.', 'danger')
+        return redirect(url_for('login'))
+    
+    key = request.form.get('pix_key', '').strip()
+    name = request.form.get('pix_name', '').strip()
+    bank = request.form.get('pix_bank', '').strip()
+    city = request.form.get('pix_city', '').strip()
+
+    if key:
+        PIX_CONFIG['key'] = key
+    if name:
+        PIX_CONFIG['name'] = name
+    if bank:
+        PIX_CONFIG['bank'] = bank
+    if city:
+        PIX_CONFIG['city'] = city
+
+    PIX_CONFIG['copia_e_cola'] = generate_pix_payload(
+        PIX_CONFIG['key'], PIX_CONFIG['name'], PIX_CONFIG['city'], 19.90, 'APX1990'
+    )
+
+    flash('Configurações de recebimento PIX atualizadas com sucesso!', 'success')
+    return redirect(url_for('admin_dashboard'))
+
+@app.route('/admin/reset-hwid/<int:item_id>', methods=['POST'])
+def admin_reset_hwid(item_id):
+    if not is_admin_session():
+        flash('Acesso restrito.', 'danger')
+        return redirect(url_for('login'))
+    
+    conn = get_db()
+    conn.execute("UPDATE order_items SET hwid = NULL, hwid_last_reset = CURRENT_TIMESTAMP WHERE id = ?", (item_id,))
+    conn.commit()
+    conn.close()
+    
+    flash('HWID resetado com sucesso pelo Administrador!', 'success')
+    return redirect(url_for('admin_dashboard'))
+
+@app.route('/admin/toggle-admin/<int:user_id>', methods=['POST'])
+def admin_toggle_admin(user_id):
+    if not is_admin_session():
+        flash('Acesso restrito.', 'danger')
+        return redirect(url_for('login'))
+    
+    conn = get_db()
+    user = conn.execute("SELECT is_admin FROM users WHERE id = ?", (user_id,)).fetchone()
+    if user:
+        new_val = 0 if user['is_admin'] else 1
+        conn.execute("UPDATE users SET is_admin = ? WHERE id = ?", (new_val, user_id))
+        conn.commit()
+        status_txt = "Administrador" if new_val else "Cliente Normal"
+        flash(f'Permissão do usuário alterada para: {status_txt}', 'success')
+    conn.close()
+    return redirect(url_for('admin_dashboard'))
 
 @app.route('/admin/add-product', methods=['POST'])
 def admin_add_product():

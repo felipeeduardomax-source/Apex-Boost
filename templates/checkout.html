@@ -95,7 +95,7 @@
                             <div class="checkout-qr-box p-3 rounded-3 mb-3">
                                 <div class="d-flex flex-column flex-sm-row align-items-center gap-3 text-center text-sm-start pix-qr-container">
                                     <div class="bg-white p-2 rounded shadow-sm text-center flex-shrink-0" style="border: 2px solid rgba(0, 158, 227, 0.4);">
-                                        <img src="{{ pix_qr_url }}" alt="QR Code PIX com Valor Exato" class="img-fluid rounded" style="width: 135px; height: 135px; object-fit: contain;">
+                                        <img src="{{ pix_qr_b64 }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename=pix_config.qr_image) }}';" alt="QR Code PIX com Valor Exato" class="img-fluid rounded" style="width: 135px; height: 135px; object-fit: contain;">
                                         <small class="d-block text-dark fw-bold mt-1" style="font-size: 0.68rem;">R$ {{ "%.2f"|format(total)|replace('.', ',') }}</small>
                                     </div>
                                     <div class="flex-grow-1 w-100">

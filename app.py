@@ -44,6 +44,39 @@ PIX_CONFIG = {
     "qr_image": "img/pix_qrcode.png"
 }
 
+def crc16_ccitt(data: str) -> str:
+    """Calcula o checksum CRC16-CCITT (Polinômio 0x1021) oficial do Banco Central (BR Code)."""
+    crc = 0xFFFF
+    for char in data.encode('utf-8'):
+        crc ^= (char << 8)
+        for _ in range(8):
+            if crc & 0x8000:
+                crc = ((crc << 1) ^ 0x1021) & 0xFFFF
+            else:
+                crc = (crc << 1) & 0xFFFF
+    return f"{crc:04X}"
+
+def generate_pix_payload(key: str, name: str, city: str, amount: float, txid: str = '***') -> str:
+    """Gera a string Pix Copia e Cola no padrão oficial EMVCo / Banco Central com o valor exato."""
+    key_field = f"0014br.gov.bcb.pix01{len(key):02d}{key}"
+    merchant_account = f"26{len(key_field):02d}{key_field}"
+    mcc = "52040000"
+    currency = "5303986"
+    amount_str = f"{amount:.2f}"
+    amount_field = f"54{len(amount_str):02d}{amount_str}"
+    country = "5802BR"
+    name_clean = name[:25]
+    name_field = f"59{len(name_clean):02d}{name_clean}"
+    city_clean = city[:15]
+    city_field = f"60{len(city_clean):02d}{city_clean}"
+    txid_clean = txid[:25]
+    field62_inner = f"05{len(txid_clean):02d}{txid_clean}"
+    field62 = f"62{len(field62_inner):02d}{field62_inner}"
+    
+    payload_raw = f"000201{merchant_account}{mcc}{currency}{amount_field}{country}{name_field}{city_field}{field62}6304"
+    checksum = crc16_ccitt(payload_raw)
+    return payload_raw + checksum
+
 @app.context_processor
 def inject_pix_config():
     return {'pix_config': PIX_CONFIG}
@@ -1375,8 +1408,14 @@ def checkout():
             if not name or not email:
                 flash('Informe seu nome e e-mail para receber as chaves e downloads.', 'danger')
                 conn.close()
+                pix_payload = generate_pix_payload(
+                    PIX_CONFIG['key'], PIX_CONFIG['name'], PIX_CONFIG['city'],
+                    total, f"APX{int(round(total * 100))}"
+                )
+                pix_qr_url = f"https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data={urllib.parse.quote(pix_payload)}"
                 return render_template('checkout.html', cart_items=cart_items, subtotal=subtotal,
-                                       discount_amount=discount_amount, total=total, coupon_code=coupon_code)
+                                       discount_amount=discount_amount, total=total, coupon_code=coupon_code,
+                                       pix_payload=pix_payload, pix_qr_url=pix_qr_url)
 
             existing_user = conn.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
             if existing_user:
@@ -1430,6 +1469,12 @@ def checkout():
         return redirect(url_for('order_success', order_code=order_code))
 
     conn.close()
+    pix_payload = generate_pix_payload(
+        PIX_CONFIG['key'], PIX_CONFIG['name'], PIX_CONFIG['city'],
+        total, f"APX{int(round(total * 100))}"
+    )
+    pix_qr_url = f"https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data={urllib.parse.quote(pix_payload)}"
+
     return render_template(
         'checkout.html',
         cart_items=cart_items,
@@ -1437,8 +1482,48 @@ def checkout():
         discount_amount=discount_amount,
         discount_percent=discount_percent,
         coupon_code=coupon_code,
-        total=total
+        total=total,
+        pix_payload=pix_payload,
+        pix_qr_url=pix_qr_url
     )
+
+@app.route('/webhook/mercadopago', methods=['POST'])
+def mercadopago_webhook():
+    """Webhook oficial para receber notificações de pagamentos PIX do Mercado Pago em tempo real."""
+    data = request.get_json(silent=True) or request.form or {}
+    payment_id = data.get('data', {}).get('id') or request.args.get('data.id') or request.args.get('id')
+    
+    mp_token = os.environ.get('MERCADO_PAGO_ACCESS_TOKEN', '')
+    if payment_id and mp_token:
+        try:
+            req = urllib.request.Request(
+                f"https://api.mercadopago.com/v1/payments/{payment_id}",
+                headers={"Authorization": f"Bearer {mp_token}"}
+            )
+            resp = urllib.request.urlopen(req, timeout=10)
+            pay_info = json.loads(resp.read().decode('utf-8'))
+            if pay_info.get('status') == 'approved':
+                external_ref = pay_info.get('external_reference')
+                if external_ref:
+                    conn = get_db()
+                    conn.execute("UPDATE orders SET status = 'PAGO' WHERE order_code = ?", (external_ref,))
+                    conn.commit()
+                    conn.close()
+        except Exception:
+            pass
+
+    return jsonify({"status": "received"}), 200
+
+@app.route('/api/check-payment/<order_code>')
+def check_payment_status(order_code):
+    """Consulta em tempo real se o PIX foi pago e aprovado."""
+    conn = get_db()
+    order = conn.execute("SELECT status FROM orders WHERE order_code = ?", (order_code,)).fetchone()
+    conn.close()
+    if not order:
+        return jsonify({"paid": False, "status": "not_found"})
+    is_paid = (order['status'] == 'PAGO')
+    return jsonify({"paid": is_paid, "status": order['status']})
 
 @app.route('/order/<order_code>')
 def order_success(order_code):

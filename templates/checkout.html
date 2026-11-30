@@ -95,14 +95,17 @@
                             <div class="checkout-qr-box p-3 rounded-3 mb-3">
                                 <div class="d-flex flex-column flex-sm-row align-items-center gap-3 text-center text-sm-start pix-qr-container">
                                     <div class="bg-white p-2 rounded shadow-sm text-center flex-shrink-0" style="border: 2px solid rgba(0, 158, 227, 0.4);">
-                                        <img src="{{ url_for('static', filename=pix_config.qr_image) }}" alt="QR Code PIX Mercado Pago" class="img-fluid rounded" style="width: 125px; height: 125px; object-fit: contain;">
+                                        <img src="{{ pix_qr_url }}" alt="QR Code PIX com Valor Exato" class="img-fluid rounded" style="width: 135px; height: 135px; object-fit: contain;">
+                                        <small class="d-block text-dark fw-bold mt-1" style="font-size: 0.68rem;">R$ {{ "%.2f"|format(total)|replace('.', ',') }}</small>
                                     </div>
                                     <div class="flex-grow-1 w-100">
                                         <div class="d-flex align-items-center gap-2 mb-2 justify-content-center justify-content-sm-start flex-wrap">
                                             <span class="badge" style="background: #009ee3; color: #fff; font-weight: 700; font-size: 0.72rem; padding: 4px 8px;">
                                                 <i class="bi bi-shield-check me-1"></i> MERCADO PAGO
                                             </span>
-                                            <span class="badge-cyan mb-0 d-inline-block" style="font-size: 0.72rem;">PIX OFICIAL</span>
+                                            <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.72rem; font-weight: 700; padding: 4px 8px;">
+                                                <i class="bi bi-tag-fill me-1"></i> VALOR EXATO: R$ {{ "%.2f"|format(total)|replace('.', ',') }}
+                                            </span>
                                         </div>
 
                                         <div class="p-2 rounded mb-2 text-start" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); font-size: 0.8rem;">
@@ -120,22 +123,26 @@
                                             </div>
                                         </div>
 
-                                        <p class="text-white small mb-1" style="font-size: 0.78rem;">Escaneie o QR Code acima ou use o <strong>Código Copia e Cola</strong>:</p>
+                                        <p class="text-white small mb-1" style="font-size: 0.78rem;">
+                                            Escaneie o QR Code acima ou copie o <strong>Código Copia e Cola</strong> (valor já preenchido):
+                                        </p>
                                         
-                                        <!-- Input Copia e Cola -->
+                                        <!-- Input Copia e Cola com Valor Exato Dinâmico -->
                                         <div class="input-group input-group-sm mb-2">
-                                            <input type="text" id="pixCopiaCola" class="form-control font-monospace" style="font-size: 0.73rem;" readonly value="{{ pix_config.copia_e_cola }}">
+                                            <input type="text" id="pixCopiaCola" class="form-control font-monospace" style="font-size: 0.73rem;" readonly value="{{ pix_payload }}">
                                             <button class="btn btn-apex-primary btn-copy-clip" type="button" data-copy-target="pixCopiaCola" title="Copiar Código Copia e Cola">
                                                 <i class="bi bi-copy me-1"></i> Copiar Código
                                             </button>
                                         </div>
 
-                                        <!-- Botão Copiar Chave E-mail -->
+                                        <!-- Botão Copiar Chave E-mail e Aviso -->
                                         <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
                                             <button class="btn btn-sm btn-apex-outline py-1 px-2 btn-copy-clip" type="button" data-copy-target="pixKeyEmail" style="font-size: 0.75rem;">
                                                 <i class="bi bi-envelope me-1"></i> Copiar Chave E-mail
                                             </button>
-                                            <small class="text-blue fw-semibold" style="font-size: 0.75rem;"><i class="bi bi-lightning-fill"></i> Liberação imediata após o pagamento!</small>
+                                            <small class="text-success fw-bold" style="font-size: 0.75rem;">
+                                                <i class="bi bi-check2-circle me-1"></i> Liberação automática e imediata após o PIX!
+                                            </small>
                                         </div>
                                     </div>
                                 </div>
@@ -222,7 +229,7 @@
                     </div>
 
                     <button type="submit" id="btnSubmitCheckout" class="btn btn-apex-primary btn-lg w-100 py-3 mb-3 text-center">
-                        <i class="bi bi-shield-check me-2"></i> FINALIZAR E BAIXAR PACKS
+                        <i class="bi bi-lightning-charge-fill me-2"></i> JÁ FIZ O PIX - CONFIRMAR E BAIXAR PACKS
                     </button>
 
                     <div class="p-3 rounded-3 border border-secondary border-opacity-50 text-center small text-secondary" style="background: rgba(255,255,255,0.02);">

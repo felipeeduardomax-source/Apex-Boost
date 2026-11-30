@@ -284,20 +284,29 @@ def _init_db_postgres():
     ''')
     conn.commit()
 
-    # Migração segura para coluna drop_vip_claimed no Postgres
-    try:
-        cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS drop_vip_claimed INTEGER DEFAULT 0;")
-        cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_token TEXT;")
-        cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_token_expires TIMESTAMP;")
-        cursor.execute("ALTER TABLE order_items ADD COLUMN IF NOT EXISTS hwid TEXT;")
-        cursor.execute("ALTER TABLE order_items ADD COLUMN IF NOT EXISTS hwid_linked_at TIMESTAMP;")
-        cursor.execute("ALTER TABLE order_items ADD COLUMN IF NOT EXISTS hwid_last_reset TIMESTAMP;")
-        cursor.execute("ALTER TABLE order_items ADD COLUMN IF NOT EXISTS license_status TEXT DEFAULT 'ATIVA';")
-        cursor.execute("ALTER TABLE order_items ADD COLUMN IF NOT EXISTS license_type TEXT DEFAULT 'VITALÍCIA';")
-        cursor.execute("ALTER TABLE order_items ADD COLUMN IF NOT EXISTS expires_at TIMESTAMP;")
-        conn.commit()
-    except Exception:
-        pass
+    # Migrações seguras e individuais para Neon PostgreSQL
+    migrations = [
+        "ALTER TABLE users ADD COLUMN IF NOT EXISTS drop_vip_claimed INTEGER DEFAULT 0;",
+        "ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_token TEXT;",
+        "ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_token_expires TIMESTAMP;",
+        "ALTER TABLE orders ADD COLUMN IF NOT EXISTS customer_name TEXT;",
+        "ALTER TABLE orders ADD COLUMN IF NOT EXISTS customer_email TEXT;",
+        "ALTER TABLE order_items ADD COLUMN IF NOT EXISTS hwid TEXT;",
+        "ALTER TABLE order_items ADD COLUMN IF NOT EXISTS hwid_linked_at TIMESTAMP;",
+        "ALTER TABLE order_items ADD COLUMN IF NOT EXISTS hwid_last_reset TIMESTAMP;",
+        "ALTER TABLE order_items ADD COLUMN IF NOT EXISTS license_status TEXT DEFAULT 'ATIVA';",
+        "ALTER TABLE order_items ADD COLUMN IF NOT EXISTS license_type TEXT DEFAULT 'VITALÍCIA';",
+        "ALTER TABLE order_items ADD COLUMN IF NOT EXISTS expires_at TIMESTAMP;"
+    ]
+    for mig in migrations:
+        try:
+            cursor.execute(mig)
+            conn.commit()
+        except Exception:
+            try:
+                conn.rollback()
+            except Exception:
+                pass
 
     _seed_initial_data(cursor, conn, is_postgres=True)
     conn.close()

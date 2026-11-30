@@ -301,7 +301,7 @@
                                             </td>
                                             <td class="text-secondary small">{{ ord.created_at | format_datetime }}</td>
                                             <td><span class="badge bg-dark border border-secondary text-white">{{ ord.payment_method }}</span></td>
-                                            <td><strong class="text-white fs-6">R$ {{ "%.2f"|format(ord.total)|replace('.', ',') }}</strong></td>
+                                            <td><strong class="text-white fs-6">R$ {{ "%.2f"|format(ord.total or 0)|replace('.', ',') }}</strong></td>
                                             <td>
                                                 {% if ord.status == 'PAGO' %}
                                                     <span class="badge bg-success-subtle text-success border border-success border-opacity-25">PAGO</span>

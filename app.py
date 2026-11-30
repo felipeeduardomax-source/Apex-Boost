@@ -1654,99 +1654,184 @@ def admin_dashboard():
         flash('Acesso restrito para administradores.', 'danger')
         return redirect(url_for('login', next=request.path))
 
-    conn = get_db()
+    total_sales = 0.0
+    sales_today = 0.0
+    orders_today = 0
+    total_orders = 0
+    paid_orders = 0
+    total_users = 0
+    total_products = 0
+    total_licenses = 0
+    ticket_medio = 0.0
+    taxa_conversao = 0.0
+    top_product_name = "Aguardando Vendas"
+    sales_by_product = []
+    recent_orders = []
+    recent_licenses = []
+    customers_with_stats = []
+    products = []
+    users = []
+    coupons = []
+
     try:
-        total_sales_row = conn.execute("SELECT COALESCE(SUM(total), 0) as total FROM orders WHERE status = 'PAGO'").fetchone()
-        total_sales = float(total_sales_row['total']) if total_sales_row and total_sales_row['total'] is not None else 0.0
+        conn = get_db()
+        try:
+            # 1. Métricas principais de vendas
+            try:
+                total_sales_row = conn.execute("SELECT COALESCE(SUM(total), 0) as total FROM orders WHERE status = 'PAGO'").fetchone()
+                total_sales = float(total_sales_row['total']) if total_sales_row and total_sales_row['total'] is not None else 0.0
+            except Exception:
+                pass
 
-        total_orders_row = conn.execute("SELECT COUNT(*) as cnt FROM orders").fetchone()
-        total_orders = total_orders_row['cnt'] if total_orders_row else 0
+            try:
+                total_orders_row = conn.execute("SELECT COUNT(*) as cnt FROM orders").fetchone()
+                total_orders = total_orders_row['cnt'] if total_orders_row else 0
+            except Exception:
+                pass
 
-        paid_orders_row = conn.execute("SELECT COUNT(*) as cnt FROM orders WHERE status = 'PAGO'").fetchone()
-        paid_orders = paid_orders_row['cnt'] if paid_orders_row else 0
+            try:
+                paid_orders_row = conn.execute("SELECT COUNT(*) as cnt FROM orders WHERE status = 'PAGO'").fetchone()
+                paid_orders = paid_orders_row['cnt'] if paid_orders_row else 0
+            except Exception:
+                pass
 
-        total_users_row = conn.execute("SELECT COUNT(*) as cnt FROM users").fetchone()
-        total_users = total_users_row['cnt'] if total_users_row else 0
+            try:
+                total_users_row = conn.execute("SELECT COUNT(*) as cnt FROM users").fetchone()
+                total_users = total_users_row['cnt'] if total_users_row else 0
+            except Exception:
+                pass
 
-        total_products_row = conn.execute("SELECT COUNT(*) as cnt FROM products").fetchone()
-        total_products = total_products_row['cnt'] if total_products_row else 0
+            try:
+                total_products_row = conn.execute("SELECT COUNT(*) as cnt FROM products").fetchone()
+                total_products = total_products_row['cnt'] if total_products_row else 0
+            except Exception:
+                pass
 
-        # Estatísticas inteligentes
-        ticket_medio = (total_sales / paid_orders) if paid_orders > 0 else 0.0
-        taxa_conversao = (paid_orders / total_orders * 100) if total_orders > 0 else 0.0
+            # Estatísticas inteligentes
+            ticket_medio = (total_sales / paid_orders) if paid_orders > 0 else 0.0
+            taxa_conversao = (paid_orders / total_orders * 100) if total_orders > 0 else 0.0
 
-        # Produto campeão de vendas
-        top_prod_row = conn.execute("""
-            SELECT p.name, COUNT(oi.id) as sales_count
-            FROM order_items oi
-            JOIN products p ON oi.product_id = p.id
-            JOIN orders o ON oi.order_id = o.id
-            WHERE o.status = 'PAGO'
-            GROUP BY p.name
-            ORDER BY sales_count DESC LIMIT 1
-        """).fetchone()
-        top_product_name = top_prod_row['name'] if top_prod_row else "Aguardando Vendas"
+            # 2. Vendas de Hoje (compatível com PostgreSQL Neon e SQLite)
+            today_iso = datetime.date.today().isoformat()
+            try:
+                if is_using_postgres():
+                    sales_today_row = conn.execute("""
+                        SELECT COALESCE(SUM(total), 0) as total, COUNT(*) as cnt 
+                        FROM orders 
+                        WHERE status = 'PAGO' AND created_at::date = CURRENT_DATE
+                    """).fetchone()
+                else:
+                    sales_today_row = conn.execute("""
+                        SELECT COALESCE(SUM(total), 0) as total, COUNT(*) as cnt 
+                        FROM orders 
+                        WHERE status = 'PAGO' AND (date(created_at) = ? OR created_at LIKE ?)
+                    """, (today_iso, f"{today_iso}%")).fetchone()
+                sales_today = float(sales_today_row['total']) if sales_today_row and sales_today_row['total'] is not None else 0.0
+                orders_today = int(sales_today_row['cnt']) if sales_today_row and sales_today_row['cnt'] is not None else 0
+            except Exception:
+                sales_today = 0.0
+                orders_today = 0
 
-        # Vendas por produto (Gráfico de performance)
-        sales_by_product_raw = conn.execute("""
-            SELECT p.name, p.tag, COALESCE(SUM(oi.price), 0) as total_revenue, COUNT(oi.id) as sales_count
-            FROM products p
-            LEFT JOIN order_items oi ON p.id = oi.product_id
-            LEFT JOIN orders o ON oi.order_id = o.id AND o.status = 'PAGO'
-            GROUP BY p.id, p.name, p.tag
-            ORDER BY total_revenue DESC
-        """).fetchall()
-        sales_by_product = []
-        for s in sales_by_product_raw:
-            s_dict = dict(s)
-            s_dict['total_revenue'] = float(s_dict.get('total_revenue') or 0.0)
-            sales_by_product.append(s_dict)
+            # 3. Produto campeão e vendas por produto
+            try:
+                top_prod_row = conn.execute("""
+                    SELECT p.name, COUNT(oi.id) as sales_count
+                    FROM order_items oi
+                    JOIN products p ON oi.product_id = p.id
+                    JOIN orders o ON oi.order_id = o.id
+                    WHERE o.status = 'PAGO'
+                    GROUP BY p.name
+                    ORDER BY sales_count DESC LIMIT 1
+                """).fetchone()
+                top_product_name = top_prod_row['name'] if top_prod_row else "Aguardando Vendas"
+            except Exception:
+                top_product_name = "Aguardando Vendas"
 
-        recent_orders = conn.execute("""
-            SELECT o.*, u.name as user_name, u.email as user_email
-            FROM orders o
-            LEFT JOIN users u ON o.user_id = u.id
-            ORDER BY o.id DESC LIMIT 40
-        """).fetchall()
+            try:
+                sales_by_product_raw = conn.execute("""
+                    SELECT p.name, p.tag, COALESCE(SUM(oi.price), 0) as total_revenue, COUNT(oi.id) as sales_count
+                    FROM products p
+                    LEFT JOIN order_items oi ON p.id = oi.product_id
+                    LEFT JOIN orders o ON oi.order_id = o.id AND o.status = 'PAGO'
+                    GROUP BY p.id, p.name, p.tag
+                    ORDER BY 3 DESC
+                """).fetchall()
+                for s in sales_by_product_raw:
+                    s_dict = dict(s)
+                    s_dict['total_revenue'] = float(s_dict.get('total_revenue') or 0.0)
+                    sales_by_product.append(s_dict)
+            except Exception:
+                sales_by_product = []
 
-        # Vendas de Hoje
-        today_iso = datetime.date.today().isoformat()
-        sales_today_row = conn.execute("""
-            SELECT COALESCE(SUM(total), 0) as total, COUNT(*) as cnt 
-            FROM orders 
-            WHERE status = 'PAGO' AND (created_at LIKE ? OR date(created_at) = ?)
-        """, (f"{today_iso}%", today_iso)).fetchone()
-        sales_today = float(sales_today_row['total']) if sales_today_row and sales_today_row['total'] is not None else 0.0
-        orders_today = sales_today_row['cnt'] if sales_today_row else 0
+            # 4. Pedidos recentes
+            try:
+                recent_orders = conn.execute("""
+                    SELECT o.*, u.name as user_name, u.email as user_email
+                    FROM orders o
+                    LEFT JOIN users u ON o.user_id = u.id
+                    ORDER BY o.id DESC LIMIT 40
+                """).fetchall()
+            except Exception:
+                recent_orders = []
 
-        # Licenças e HWID
-        total_licenses_row = conn.execute("SELECT COUNT(*) as cnt FROM order_items WHERE license_key IS NOT NULL").fetchone()
-        total_licenses = total_licenses_row['cnt'] if total_licenses_row else 0
+            # 5. Licenças e HWID
+            try:
+                total_licenses_row = conn.execute("SELECT COUNT(*) as cnt FROM order_items WHERE license_key IS NOT NULL").fetchone()
+                total_licenses = total_licenses_row['cnt'] if total_licenses_row else 0
+            except Exception:
+                total_licenses = 0
 
-        recent_licenses = conn.execute("""
-            SELECT oi.*, p.name as prod_name, o.order_code, o.customer_name, o.customer_email, o.created_at as order_date
-            FROM order_items oi
-            JOIN orders o ON oi.order_id = o.id
-            JOIN products p ON oi.product_id = p.id
-            ORDER BY oi.id DESC LIMIT 40
-        """).fetchall()
+            try:
+                recent_licenses = conn.execute("""
+                    SELECT oi.*, p.name as prod_name, o.order_code,
+                           COALESCE(u.name, 'Cliente VIP') as customer_name,
+                           COALESCE(u.email, 'cliente@apex.com') as customer_email,
+                           o.created_at as order_date
+                    FROM order_items oi
+                    JOIN orders o ON oi.order_id = o.id
+                    LEFT JOIN users u ON o.user_id = u.id
+                    LEFT JOIN products p ON oi.product_id = p.id
+                    ORDER BY oi.id DESC LIMIT 40
+                """).fetchall()
+            except Exception:
+                recent_licenses = []
 
-        # Clientes com estatísticas de compra
-        customers_with_stats = conn.execute("""
-            SELECT u.id, u.name, u.email, u.is_admin, u.created_at,
-                   COUNT(o.id) as orders_count,
-                   COALESCE(SUM(CASE WHEN o.status = 'PAGO' THEN o.total ELSE 0 END), 0) as total_spent
-            FROM users u
-            LEFT JOIN orders o ON u.id = o.user_id
-            GROUP BY u.id, u.name, u.email, u.is_admin, u.created_at
-            ORDER BY total_spent DESC, u.id DESC LIMIT 50
-        """).fetchall()
+            # 6. Clientes com estatísticas de compra
+            try:
+                customers_with_stats = conn.execute("""
+                    SELECT u.id, u.name, u.email, u.is_admin, u.created_at,
+                           COUNT(o.id) as orders_count,
+                           COALESCE(SUM(CASE WHEN o.status = 'PAGO' THEN o.total ELSE 0 END), 0) as total_spent
+                    FROM users u
+                    LEFT JOIN orders o ON u.id = o.user_id
+                    GROUP BY u.id, u.name, u.email, u.is_admin, u.created_at
+                    ORDER BY 7 DESC, u.id DESC LIMIT 50
+                """).fetchall()
+            except Exception:
+                try:
+                    customers_with_stats = conn.execute("SELECT id, name, email, is_admin, created_at, 0 as orders_count, 0.0 as total_spent FROM users ORDER BY id DESC LIMIT 50").fetchall()
+                except Exception:
+                    customers_with_stats = []
 
-        products = conn.execute("SELECT * FROM products ORDER BY id ASC").fetchall()
-        users = conn.execute("SELECT id, name, email, is_admin, created_at FROM users ORDER BY id DESC LIMIT 50").fetchall()
-        coupons = conn.execute("SELECT * FROM coupons ORDER BY id DESC").fetchall()
-    finally:
-        conn.close()
+            # 7. Listagens base
+            try:
+                products = conn.execute("SELECT * FROM products ORDER BY id ASC").fetchall()
+            except Exception:
+                products = []
+
+            try:
+                users = conn.execute("SELECT id, name, email, is_admin, created_at FROM users ORDER BY id DESC LIMIT 50").fetchall()
+            except Exception:
+                users = []
+
+            try:
+                coupons = conn.execute("SELECT * FROM coupons ORDER BY id DESC").fetchall()
+            except Exception:
+                coupons = []
+        finally:
+            conn.close()
+    except Exception as e:
+        print("[ADMIN ERROR] Falha no dashboard capturada:", e)
 
     db_backend = "Neon PostgreSQL (Nuvem)" if is_using_postgres() else "SQLite (Local)"
 

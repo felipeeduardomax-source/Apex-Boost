@@ -5,7 +5,8 @@
 {% block content %}
 <div class="container-fluid py-4" style="max-width: 1400px;">
     <!-- Top Header & Live Command Bar -->
-    <div class="glass-card p-4 mb-4 border-2" style="border-color: rgba(0, 102, 255, 0.4); background: linear-gradient(135deg, rgba(13, 18, 34, 0.95) 0%, rgba(9, 10, 15, 0.98) 100%);">
+    <div class="glass-card p-4 mb-4 border-2"
+        style="border-color: rgba(0, 102, 255, 0.4); background: linear-gradient(135deg, rgba(13, 18, 34, 0.95) 0%, rgba(9, 10, 15, 0.98) 100%);">
         <div class="row align-items-center g-3">
             <div class="col-md-7">
                 <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
@@ -13,7 +14,8 @@
                     <span class="badge bg-warning text-dark fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px;">
                         <i class="bi bi-shield-lock-fill me-1"></i> PAINEL DO PROPRIETÁRIO (ADMIN MASTER)
                     </span>
-                    <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.72rem;">
+                    <span class="badge"
+                        style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.72rem;">
                         <span class="badge-status-dot me-1"></span> LOJA 100% ONLINE
                     </span>
                     <span class="badge bg-dark border border-secondary text-secondary" style="font-size: 0.72rem;">
@@ -22,17 +24,20 @@
                 </div>
                 <h1 class="display-6 fw-black text-white mb-1 tracking-tight">CENTRO DE COMANDO APEX</h1>
                 <p class="text-secondary small mb-0">
-                    Controle total sobre vendas em tempo real, pedidos PIX, chaves de ativação, máquinas vinculadas (HWID) e clientes.
+                    Controle total sobre vendas em tempo real, pedidos PIX, chaves de ativação, máquinas vinculadas
+                    (HWID) e clientes.
                 </p>
             </div>
             <div class="col-md-5 text-md-end d-flex gap-2 justify-content-md-end flex-wrap">
                 <a href="{{ url_for('profile', as_admin=1) }}" class="btn btn-sm btn-apex-outline py-2 px-3">
                     <i class="bi bi-person-circle me-1"></i> Perfil Admin
                 </a>
-                <a href="{{ url_for('index') }}" class="btn btn-sm btn-apex-primary py-2 px-3 shadow" target="_blank" title="Abre a vitrine da loja em nova aba para testar">
+                <a href="{{ url_for('index') }}" class="btn btn-sm btn-apex-primary py-2 px-3 shadow" target="_blank"
+                    title="Abre a vitrine da loja em nova aba para testar">
                     <i class="bi bi-shop me-1"></i> Abrir Loja (Nova Aba)
                 </a>
-                <a href="{{ url_for('admin_logout') }}" class="btn btn-sm btn-outline-danger py-2 px-3" title="Encerrar sessão de Administrador">
+                <a href="{{ url_for('admin_logout') }}" class="btn btn-sm btn-outline-danger py-2 px-3"
+                    title="Encerrar sessão de Administrador">
                     <i class="bi bi-box-arrow-right me-1"></i> Sair do Admin
                 </a>
             </div>
@@ -44,49 +49,62 @@
         <!-- Card 1: Faturamento Total -->
         <div class="col-6 col-lg-2">
             <div class="glass-card p-3 h-100 border-start border-4 border-primary">
-                <small class="text-secondary d-block mb-1 text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 0.5px;">FATURAMENTO TOTAL</small>
-                <div class="fs-4 fw-black text-white glow-blue">R$ {{ "%.2f"|format(total_sales or 0)|replace('.', ',') }}</div>
-                <small class="text-blue fw-semibold" style="font-size: 0.7rem;"><i class="bi bi-cash-stack"></i> Vendas aprovadas</small>
+                <small class="text-secondary d-block mb-1 text-uppercase fw-bold"
+                    style="font-size: 0.68rem; letter-spacing: 0.5px;">FATURAMENTO TOTAL</small>
+                <div class="fs-4 fw-black text-white glow-blue">R$ {{ "%.2f"|format(total_sales or 0)|replace('.', ',')
+                    }}</div>
+                <small class="text-blue fw-semibold" style="font-size: 0.7rem;"><i class="bi bi-cash-stack"></i> Vendas
+                    aprovadas</small>
             </div>
         </div>
         <!-- Card 2: Vendas Hoje -->
         <div class="col-6 col-lg-2">
             <div class="glass-card p-3 h-100 border-start border-4 border-success">
-                <small class="text-secondary d-block mb-1 text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 0.5px;">VENDAS HOJE</small>
+                <small class="text-secondary d-block mb-1 text-uppercase fw-bold"
+                    style="font-size: 0.68rem; letter-spacing: 0.5px;">VENDAS HOJE</small>
                 <div class="fs-4 fw-black text-success">R$ {{ "%.2f"|format(sales_today or 0)|replace('.', ',') }}</div>
-                <small class="text-muted fw-semibold" style="font-size: 0.7rem;"><i class="bi bi-calendar-check"></i> {{ orders_today }} pedido(s) hoje</small>
+                <small class="text-muted fw-semibold" style="font-size: 0.7rem;"><i class="bi bi-calendar-check"></i> {{
+                    orders_today }} pedido(s) hoje</small>
             </div>
         </div>
         <!-- Card 3: Ticket Médio -->
         <div class="col-6 col-lg-2">
             <div class="glass-card p-3 h-100 border-start border-4 border-info">
-                <small class="text-secondary d-block mb-1 text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 0.5px;">TICKET MÉDIO</small>
+                <small class="text-secondary d-block mb-1 text-uppercase fw-bold"
+                    style="font-size: 0.68rem; letter-spacing: 0.5px;">TICKET MÉDIO</small>
                 <div class="fs-4 fw-black text-cyan">R$ {{ "%.2f"|format(ticket_medio or 0)|replace('.', ',') }}</div>
-                <small class="text-secondary" style="font-size: 0.7rem;"><i class="bi bi-calculator"></i> Por cliente</small>
+                <small class="text-secondary" style="font-size: 0.7rem;"><i class="bi bi-calculator"></i> Por
+                    cliente</small>
             </div>
         </div>
         <!-- Card 4: Pedidos Aprovados -->
         <div class="col-6 col-lg-2">
             <div class="glass-card p-3 h-100 border-start border-4 border-warning">
-                <small class="text-secondary d-block mb-1 text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 0.5px;">CONVERSÃO</small>
+                <small class="text-secondary d-block mb-1 text-uppercase fw-bold"
+                    style="font-size: 0.68rem; letter-spacing: 0.5px;">CONVERSÃO</small>
                 <div class="fs-4 fw-black text-warning">{{ "%.1f"|format(taxa_conversao) }}%</div>
-                <small class="text-secondary" style="font-size: 0.7rem;"><i class="bi bi-check2-circle"></i> {{ paid_orders }}/{{ total_orders }} pagos</small>
+                <small class="text-secondary" style="font-size: 0.7rem;"><i class="bi bi-check2-circle"></i> {{
+                    paid_orders }}/{{ total_orders }} pagos</small>
             </div>
         </div>
         <!-- Card 5: Licenças Emitidas -->
         <div class="col-6 col-lg-2">
             <div class="glass-card p-3 h-100 border-start border-4 border-danger">
-                <small class="text-secondary d-block mb-1 text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 0.5px;">LICENÇAS VIPS</small>
+                <small class="text-secondary d-block mb-1 text-uppercase fw-bold"
+                    style="font-size: 0.68rem; letter-spacing: 0.5px;">LICENÇAS VIPS</small>
                 <div class="fs-4 fw-black text-white">{{ total_licenses }}</div>
-                <small class="text-secondary" style="font-size: 0.7rem;"><i class="bi bi-key-fill text-warning"></i> Chaves ativas</small>
+                <small class="text-secondary" style="font-size: 0.7rem;"><i class="bi bi-key-fill text-warning"></i>
+                    Chaves ativas</small>
             </div>
         </div>
         <!-- Card 6: Total Clientes -->
         <div class="col-6 col-lg-2">
             <div class="glass-card p-3 h-100 border-start border-4 border-info">
-                <small class="text-secondary d-block mb-1 text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 0.5px;">TOTAL CLIENTES</small>
+                <small class="text-secondary d-block mb-1 text-uppercase fw-bold"
+                    style="font-size: 0.68rem; letter-spacing: 0.5px;">TOTAL CLIENTES</small>
                 <div class="fs-4 fw-black text-white">{{ total_users }}</div>
-                <small class="text-cyan fw-semibold" style="font-size: 0.7rem;"><i class="bi bi-people-fill"></i> Registrados</small>
+                <small class="text-cyan fw-semibold" style="font-size: 0.7rem;"><i class="bi bi-people-fill"></i>
+                    Registrados</small>
             </div>
         </div>
     </div>
@@ -96,60 +114,75 @@
         <!-- Dedicated Admin Sidebar Tabs -->
         <div class="col-lg-3">
             <div class="inner-page-sidebar">
-                <div class="sidebar-section-title px-2 pt-1 pb-2 text-uppercase text-secondary" style="font-size: 0.72rem; letter-spacing: 1px; font-weight: 700;">
+                <div class="sidebar-section-title px-2 pt-1 pb-2 text-uppercase text-secondary"
+                    style="font-size: 0.72rem; letter-spacing: 1px; font-weight: 700;">
                     GESTÃO & CONTROLE
                 </div>
                 <div class="nav flex-column nav-pills" id="adminSidebarTabs" role="tablist">
                     <!-- Tab 1: Visão Geral & Métricas -->
-                    <button class="inner-sidebar-btn active" data-bs-toggle="pill" data-bs-target="#adminOverview" type="button" role="tab">
+                    <button class="inner-sidebar-btn active" data-bs-toggle="pill" data-bs-target="#adminOverview"
+                        type="button" role="tab">
                         <i class="bi bi-graph-up-arrow text-cyan"></i>
                         <span>Centro de Comando</span>
                     </button>
 
                     <!-- Tab 2: Pedidos -->
-                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminOrders" type="button" role="tab">
+                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminOrders" type="button"
+                        role="tab">
                         <i class="bi bi-cart-check-fill text-blue"></i>
                         <span>Pedidos & Vendas</span>
-                        <span class="badge rounded-pill bg-dark border border-secondary ms-auto text-white">{{ recent_orders|length }}</span>
+                        <span class="badge rounded-pill bg-dark border border-secondary ms-auto text-white">{{
+                            recent_orders|length }}</span>
                     </button>
 
                     <!-- Tab 3: Licenças & HWID (NOVO!) -->
-                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminLicenses" type="button" role="tab">
+                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminLicenses"
+                        type="button" role="tab">
                         <i class="bi bi-key-fill text-warning"></i>
                         <span>Licenças & HWID</span>
-                        <span class="badge rounded-pill bg-warning-subtle text-warning border border-warning ms-auto">{{ recent_licenses|length }}</span>
+                        <span class="badge rounded-pill bg-warning-subtle text-warning border border-warning ms-auto">{{
+                            recent_licenses|length }}</span>
                     </button>
 
                     <!-- Tab 4: Packs & Serviços -->
-                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminProducts" type="button" role="tab">
+                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminProducts"
+                        type="button" role="tab">
                         <i class="bi bi-boxes text-blue"></i>
                         <span>Catálogo de Packs</span>
-                        <span class="badge rounded-pill bg-dark border border-secondary ms-auto text-white">{{ products|length }}</span>
+                        <span class="badge rounded-pill bg-dark border border-secondary ms-auto text-white">{{
+                            products|length }}</span>
                     </button>
 
                     <!-- Tab 5: Cupons VIP -->
-                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminCoupons" type="button" role="tab">
+                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminCoupons" type="button"
+                        role="tab">
                         <i class="bi bi-ticket-perforated-fill text-cyan"></i>
                         <span>Cupons de Desconto</span>
-                        <span class="badge rounded-pill bg-dark border border-secondary ms-auto text-white">{{ coupons|length }}</span>
+                        <span class="badge rounded-pill bg-dark border border-secondary ms-auto text-white">{{
+                            coupons|length }}</span>
                     </button>
 
                     <!-- Tab 6: Configurações do PIX (NOVO!) -->
-                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminPix" type="button" role="tab">
+                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminPix" type="button"
+                        role="tab">
                         <i class="bi bi-qr-code text-success"></i>
                         <span>Configurações do PIX</span>
-                        <span class="badge rounded-pill bg-success-subtle text-success ms-auto fw-bold" style="font-size: 0.65rem;">MERCADO PAGO</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success ms-auto fw-bold"
+                            style="font-size: 0.65rem;">MERCADO PAGO</span>
                     </button>
 
                     <!-- Tab 7: Clientes -->
-                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminUsers" type="button" role="tab">
+                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminUsers" type="button"
+                        role="tab">
                         <i class="bi bi-people-fill text-warning"></i>
                         <span>Clientes & Gastos</span>
-                        <span class="badge rounded-pill bg-dark border border-secondary ms-auto text-white">{{ customers_with_stats|length }}</span>
+                        <span class="badge rounded-pill bg-dark border border-secondary ms-auto text-white">{{
+                            customers_with_stats|length }}</span>
                     </button>
 
                     <!-- Tab 8: Diagnóstico do Sistema -->
-                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminSystem" type="button" role="tab">
+                    <button class="inner-sidebar-btn" data-bs-toggle="pill" data-bs-target="#adminSystem" type="button"
+                        role="tab">
                         <i class="bi bi-hdd-network text-info"></i>
                         <span>Servidor & Nuvem</span>
                     </button>
@@ -158,7 +191,8 @@
                 <hr class="border-secondary border-opacity-50 my-3">
 
                 <!-- Database & Infrastructure Info Card -->
-                <div class="p-3 rounded-3" style="background: rgba(0, 102, 255, 0.05); border: 1px solid rgba(0, 102, 255, 0.2);">
+                <div class="p-3 rounded-3"
+                    style="background: rgba(0, 102, 255, 0.05); border: 1px solid rgba(0, 102, 255, 0.2);">
                     <small class="text-secondary d-block" style="font-size: 0.72rem;">BANCO DE DADOS ATIVO:</small>
                     <div class="text-success small fw-bold mt-1 d-flex align-items-center gap-1">
                         <i class="bi bi-database-check"></i> {{ db_backend }}
@@ -190,12 +224,15 @@
                 <div class="tab-pane fade show active" id="adminOverview">
                     <!-- Revenue by Pack Progress Card -->
                     <div class="glass-card p-4 mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-50 pb-2 flex-wrap gap-2">
+                        <div
+                            class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-50 pb-2 flex-wrap gap-2">
                             <div>
                                 <h5 class="text-white fw-bold mb-0">
-                                    <i class="bi bi-bar-chart-line-fill text-cyan me-2"></i> Receita Gerada por Pack de Otimização
+                                    <i class="bi bi-bar-chart-line-fill text-cyan me-2"></i> Receita Gerada por Pack de
+                                    Otimização
                                 </h5>
-                                <small class="text-secondary">Acompanhe quais packs estão gerando mais faturamento na sua loja.</small>
+                                <small class="text-secondary">Acompanhe quais packs estão gerando mais faturamento na
+                                    sua loja.</small>
                             </div>
                             <span class="badge bg-primary text-white px-2 py-1" style="font-size: 0.72rem;">
                                 Campeão: {{ top_product_name }}
@@ -203,30 +240,36 @@
                         </div>
 
                         {% if sales_by_product %}
-                            {% set max_revenue = sales_by_product[0].total_revenue if sales_by_product[0].total_revenue > 0 else 1 %}
-                            <div class="d-flex flex-column gap-3">
-                                {% for item in sales_by_product %}
-                                    {% set percent = (item.total_revenue / max_revenue * 100)|round|int %}
-                                    <div>
-                                        <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <span class="fw-bold text-white small">
-                                                {{ item.name }}
-                                                <span class="badge bg-dark border border-secondary ms-1 fw-normal text-secondary" style="font-size: 0.7rem;">{{ item.tag }}</span>
-                                                <small class="text-secondary ms-2 fw-normal">({{ item.sales_count }} venda{{ 's' if item.sales_count != 1 else '' }})</small>
-                                            </span>
-                                            <strong class="text-cyan">R$ {{ "%.2f"|format(item.total_revenue)|replace('.', ',') }}</strong>
-                                        </div>
-                                        <div class="progress rounded-pill" style="height: 10px; background: rgba(255, 255, 255, 0.08);">
-                                            <div class="progress-bar rounded-pill" role="progressbar" 
-                                                style="width: {{ percent if percent > 3 else 3 }}%; background: linear-gradient(90deg, #0052cc 0%, #0066ff 50%, #00d2ff 100%); box-shadow: 0 0 10px rgba(0, 102, 255, 0.5);" 
-                                                aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100">
-                                            </div>
-                                        </div>
+                        {% set max_revenue = sales_by_product[0].total_revenue if sales_by_product[0].total_revenue > 0
+                        else 1 %}
+                        <div class="d-flex flex-column gap-3">
+                            {% for item in sales_by_product %}
+                            {% set percent = (item.total_revenue / max_revenue * 100)|round|int %}
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-bold text-white small">
+                                        {{ item.name }}
+                                        <span
+                                            class="badge bg-dark border border-secondary ms-1 fw-normal text-secondary"
+                                            style="font-size: 0.7rem;">{{ item.tag }}</span>
+                                        <small class="text-secondary ms-2 fw-normal">({{ item.sales_count }} venda{{ 's'
+                                            if item.sales_count != 1 else '' }})</small>
+                                    </span>
+                                    <strong class="text-cyan">R$ {{ "%.2f"|format(item.total_revenue)|replace('.', ',')
+                                        }}</strong>
+                                </div>
+                                <div class="progress rounded-pill"
+                                    style="height: 10px; background: rgba(255, 255, 255, 0.08);">
+                                    <div class="progress-bar rounded-pill" role="progressbar"
+                                        style="width: {{ percent if percent > 3 else 3 }}%; background: linear-gradient(90deg, #0052cc 0%, #0066ff 50%, #00d2ff 100%); box-shadow: 0 0 10px rgba(0, 102, 255, 0.5);"
+                                        aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100">
                                     </div>
-                                {% endfor %}
+                                </div>
                             </div>
+                            {% endfor %}
+                        </div>
                         {% else %}
-                            <p class="text-secondary small mb-0">Nenhuma venda registrada ainda para exibir o gráfico.</p>
+                        <p class="text-secondary small mb-0">Nenhuma venda registrada ainda para exibir o gráfico.</p>
                         {% endif %}
                     </div>
 
@@ -234,25 +277,40 @@
                     <div class="row g-3">
                         <div class="col-md-7">
                             <div class="glass-card p-4 h-100">
-                                <h6 class="text-white fw-bold mb-3"><i class="bi bi-terminal-fill text-cyan me-2"></i>Live Activity Feed (Tempo Real)</h6>
-                                <div class="p-3 rounded bg-black border border-secondary border-opacity-50 font-monospace small" style="max-height: 220px; overflow-y: auto; font-size: 0.75rem; line-height: 1.7;">
-                                    <span class="text-success">[SISTEMA]</span> Servidor Apex Boost Labs online e monitorando requisições.<br>
-                                    <span class="text-info">[PIX]</span> Chave ativa vinculada: <strong>{{ pix_config.key }}</strong> (Mercado Pago).<br>
-                                    <span class="text-warning">[BANCO]</span> Conectado com sucesso via {{ db_backend }}.<br>
+                                <h6 class="text-white fw-bold mb-3"><i
+                                        class="bi bi-terminal-fill text-cyan me-2"></i>Live Activity Feed (Tempo Real)
+                                </h6>
+                                <div class="p-3 rounded bg-black border border-secondary border-opacity-50 font-monospace small"
+                                    style="max-height: 220px; overflow-y: auto; font-size: 0.75rem; line-height: 1.7;">
+                                    <span class="text-success">[SISTEMA]</span> Servidor Apex Boost Labs online e
+                                    monitorando requisições.<br>
+                                    <span class="text-info">[PIX]</span> Chave ativa vinculada: <strong>{{
+                                        pix_config.key }}</strong> (Mercado Pago).<br>
+                                    <span class="text-warning">[BANCO]</span> Conectado com sucesso via {{ db_backend
+                                    }}.<br>
                                     {% for ord in recent_orders[:4] %}
-                                    <span class="text-muted">[{{ ord.created_at | format_datetime }}]</span> <span class="text-cyan">Pedido {{ ord.order_code }}</span> aprovado para {{ ord.customer_name or 'Cliente' }} (R$ {{ "%.2f"|format(ord.total)|replace('.', ',') }}).<br>
+                                    <span class="text-muted">[{{ ord.created_at | format_datetime }}]</span> <span
+                                        class="text-cyan">Pedido {{ ord.order_code }}</span> aprovado para {{
+                                    ord.customer_name or 'Cliente' }} (R$ {{ "%.2f"|format(ord.total)|replace('.', ',')
+                                    }}).<br>
                                     {% endfor %}
-                                    <span class="text-success">[STATUS]</span> 100% dos downloads protegidos e prontos para entrega imediata.
+                                    <span class="text-success">[STATUS]</span> 100% dos downloads protegidos e prontos
+                                    para entrega imediata.
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-5">
                             <div class="glass-card p-4 h-100">
-                                <h6 class="text-white fw-bold mb-3"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Ações Rápidas do Dono</h6>
+                                <h6 class="text-white fw-bold mb-3"><i
+                                        class="bi bi-lightning-charge-fill text-warning me-2"></i>Ações Rápidas do Dono
+                                </h6>
                                 <ul class="text-secondary small ps-3 mb-0 d-flex flex-column gap-2">
-                                    <li><strong class="text-white">Criar Cupom de Desconto:</strong> Use a aba "Cupons" para criar códigos promocionais para lives ou amigos.</li>
-                                    <li><strong class="text-white">Editar Chave PIX:</strong> Vá na aba "Configurações do PIX" para atualizar chave ou nome a qualquer momento.</li>
-                                    <li><strong class="text-white">Reset de HWID:</strong> Desvincule a máquina de um cliente com 1 clique na aba "Licenças & HWID".</li>
+                                    <li><strong class="text-white">Criar Cupom de Desconto:</strong> Use a aba "Cupons"
+                                        para criar códigos promocionais para lives ou amigos.</li>
+                                    <li><strong class="text-white">Editar Chave PIX:</strong> Vá na aba "Configurações
+                                        do PIX" para atualizar chave ou nome a qualquer momento.</li>
+                                    <li><strong class="text-white">Reset de HWID:</strong> Desvincule a máquina de um
+                                        cliente com 1 clique na aba "Licenças & HWID".</li>
                                 </ul>
                             </div>
                         </div>
@@ -264,19 +322,24 @@
                      ========================================== -->
                 <div class="tab-pane fade" id="adminOrders">
                     <div class="glass-card p-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-50 pb-2 flex-wrap gap-2">
+                        <div
+                            class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-50 pb-2 flex-wrap gap-2">
                             <div>
                                 <h5 class="text-white fw-bold mb-0">
                                     <i class="bi bi-cart-check-fill text-blue me-2"></i> Pedidos Realizados na Loja
                                 </h5>
-                                <small class="text-secondary">Histórico completo de compras com atualização de status com 1 clique.</small>
+                                <small class="text-secondary">Histórico completo de compras com atualização de status
+                                    com 1 clique.</small>
                             </div>
                             <!-- Live Quick Filter -->
-                            <input type="text" id="orderSearchInput" class="form-control form-control-sm bg-dark border-secondary text-white" style="max-width: 240px;" placeholder="🔍 Filtrar pedidos..." onkeyup="filterTable('orderSearchInput', 'adminOrdersTable')">
+                            <input type="text" id="orderSearchInput"
+                                class="form-control form-control-sm bg-dark border-secondary text-white"
+                                style="max-width: 240px;" placeholder="🔍 Filtrar pedidos..."
+                                onkeyup="filterTable('orderSearchInput', 'adminOrdersTable')">
                         </div>
 
                         {% if not recent_orders %}
-                            <p class="text-secondary small mb-0">Nenhum pedido efetuado ainda.</p>
+                        <p class="text-secondary small mb-0">Nenhum pedido efetuado ainda.</p>
                         {% else %}
                             <div class="table-responsive">
                                 <table class="table custom-gamer-table align-middle mb-0" id="adminOrdersTable">
@@ -335,76 +398,94 @@
                      ========================================== -->
                 <div class="tab-pane fade" id="adminLicenses">
                     <div class="glass-card p-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-50 pb-2 flex-wrap gap-2">
+                        <div
+                            class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-50 pb-2 flex-wrap gap-2">
                             <div>
                                 <h5 class="text-white fw-bold mb-0">
-                                    <i class="bi bi-key-fill text-warning me-2"></i> Gerenciador Master de Licenças & HWID
+                                    <i class="bi bi-key-fill text-warning me-2"></i> Gerenciador Master de Licenças &
+                                    HWID
                                 </h5>
-                                <small class="text-secondary">Monitore chaves entregues, máquinas vinculadas por cliente e execute reset de hardware imediato.</small>
+                                <small class="text-secondary">Monitore chaves entregues, máquinas vinculadas por cliente
+                                    e execute reset de hardware imediato.</small>
                             </div>
-                            <input type="text" id="licenseSearchInput" class="form-control form-control-sm bg-dark border-secondary text-white" style="max-width: 240px;" placeholder="🔍 Filtrar licenças..." onkeyup="filterTable('licenseSearchInput', 'adminLicensesTable')">
+                            <input type="text" id="licenseSearchInput"
+                                class="form-control form-control-sm bg-dark border-secondary text-white"
+                                style="max-width: 240px;" placeholder="🔍 Filtrar licenças..."
+                                onkeyup="filterTable('licenseSearchInput', 'adminLicensesTable')">
                         </div>
 
                         {% if not recent_licenses %}
-                            <p class="text-secondary small mb-0">Nenhuma licença gerada ainda.</p>
+                        <p class="text-secondary small mb-0">Nenhuma licença gerada ainda.</p>
                         {% else %}
-                            <div class="table-responsive">
-                                <table class="table custom-gamer-table align-middle mb-0" id="adminLicensesTable">
-                                    <thead>
-                                        <tr class="text-secondary small border-bottom border-secondary border-opacity-50">
-                                            <th>Pack Adquirido</th>
-                                            <th>Cliente & Pedido</th>
-                                            <th>Chave de Ativação</th>
-                                            <th>Máquina Vinculada (HWID)</th>
-                                            <th>Ação do Admin</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for lic in recent_licenses %}
-                                        <tr class="border-bottom border-secondary border-opacity-25">
-                                            <td>
-                                                <strong class="text-white small d-block">{{ lic.prod_name }}</strong>
-                                                <span class="badge bg-dark border border-secondary text-cyan" style="font-size: 0.68rem;">{{ lic.license_status or 'ATIVA' }}</span>
-                                            </td>
-                                            <td>
-                                                <span class="text-white small fw-bold">{{ lic.customer_name or 'Cliente' }}</span>
-                                                <small class="text-secondary d-block font-monospace" style="font-size: 0.7rem;">{{ lic.order_code }}</small>
-                                            </td>
-                                            <td>
-                                                <div class="d-flex align-items-center gap-1">
-                                                    <code class="text-warning font-monospace small" id="adminLic{{ lic.id }}">{{ lic.license_key }}</code>
-                                                    <button type="button" class="btn btn-sm btn-link text-secondary p-0 btn-copy-clip" data-copy-target="adminLic{{ lic.id }}" title="Copiar Chave">
-                                                        <i class="bi bi-copy"></i>
-                                                    </button>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                {% if lic.hwid %}
-                                                    <span class="badge bg-success-subtle text-success border border-success border-opacity-25 small text-truncate d-inline-block" style="max-width: 190px;" title="{{ lic.hwid }}">
-                                                        <i class="bi bi-lock-fill me-1"></i> {{ lic.hwid }}
-                                                    </span>
-                                                {% else %}
-                                                    <span class="badge bg-warning-subtle text-warning border border-warning border-opacity-25 small">
-                                                        <i class="bi bi-unlock-fill me-1"></i> Livre (Sem Vínculo)
-                                                    </span>
-                                                {% endif %}
-                                            </td>
-                                            <td>
-                                                {% if lic.hwid %}
-                                                <form method="POST" action="{{ url_for('admin_reset_hwid', item_id=lic.id) }}" onsubmit="return confirm('Deseja resetar o HWID desta máquina agora?');">
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2" title="Resetar HWID desta licença">
-                                                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset HWID
-                                                    </button>
-                                                </form>
-                                                {% else %}
-                                                <span class="text-muted small">Pronto p/ Ativação</span>
-                                                {% endif %}
-                                            </td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
+                        <div class="table-responsive">
+                            <table class="table custom-gamer-table align-middle mb-0" id="adminLicensesTable">
+                                <thead>
+                                    <tr class="text-secondary small border-bottom border-secondary border-opacity-50">
+                                        <th>Pack Adquirido</th>
+                                        <th>Cliente & Pedido</th>
+                                        <th>Chave de Ativação</th>
+                                        <th>Máquina Vinculada (HWID)</th>
+                                        <th>Ação do Admin</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for lic in recent_licenses %}
+                                    <tr class="border-bottom border-secondary border-opacity-25">
+                                        <td>
+                                            <strong class="text-white small d-block">{{ lic.prod_name }}</strong>
+                                            <span class="badge bg-dark border border-secondary text-cyan"
+                                                style="font-size: 0.68rem;">{{ lic.license_status or 'ATIVA' }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-white small fw-bold">{{ lic.customer_name or 'Cliente'
+                                                }}</span>
+                                            <small class="text-secondary d-block font-monospace"
+                                                style="font-size: 0.7rem;">{{ lic.order_code }}</small>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-1">
+                                                <code class="text-warning font-monospace small"
+                                                    id="adminLic{{ lic.id }}">{{ lic.license_key }}</code>
+                                                <button type="button"
+                                                    class="btn btn-sm btn-link text-secondary p-0 btn-copy-clip"
+                                                    data-copy-target="adminLic{{ lic.id }}" title="Copiar Chave">
+                                                    <i class="bi bi-copy"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            {% if lic.hwid %}
+                                            <span
+                                                class="badge bg-success-subtle text-success border border-success border-opacity-25 small text-truncate d-inline-block"
+                                                style="max-width: 190px;" title="{{ lic.hwid }}">
+                                                <i class="bi bi-lock-fill me-1"></i> {{ lic.hwid }}
+                                            </span>
+                                            {% else %}
+                                            <span
+                                                class="badge bg-warning-subtle text-warning border border-warning border-opacity-25 small">
+                                                <i class="bi bi-unlock-fill me-1"></i> Livre (Sem Vínculo)
+                                            </span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if lic.hwid %}
+                                            <form method="POST"
+                                                action="{{ url_for('admin_reset_hwid', item_id=lic.id) }}"
+                                                onsubmit="return confirm('Deseja resetar o HWID desta máquina agora?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2"
+                                                    title="Resetar HWID desta licença">
+                                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset HWID
+                                                </button>
+                                            </form>
+                                            {% else %}
+                                            <span class="text-muted small">Pronto p/ Ativação</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
                         {% endif %}
                     </div>
                 </div>
@@ -418,9 +499,11 @@
                             <h5 class="text-white fw-bold mb-0">
                                 <i class="bi bi-boxes text-blue me-2"></i> Packs de Otimização & Serviços
                             </h5>
-                            <small class="text-secondary">Cadastre novos scripts, altere valores ou pause produtos da vitrine.</small>
+                            <small class="text-secondary">Cadastre novos scripts, altere valores ou pause produtos da
+                                vitrine.</small>
                         </div>
-                        <button class="btn btn-apex-primary btn-sm px-3 shadow" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAddProduct" aria-expanded="false">
+                        <button class="btn btn-apex-primary btn-sm px-3 shadow" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseAddProduct" aria-expanded="false">
                             <i class="bi bi-plus-lg me-1"></i> Cadastrar Novo Pack
                         </button>
                     </div>
@@ -428,36 +511,49 @@
                     <!-- Formulário de Cadastro Rápido de Pack -->
                     <div class="collapse mb-4" id="collapseAddProduct">
                         <div class="glass-card p-4 border border-primary border-opacity-50">
-                            <h5 class="text-white fw-bold mb-3"><i class="bi bi-box-seam text-blue me-2"></i>Novo Pack para a Vitrine</h5>
+                            <h5 class="text-white fw-bold mb-3"><i class="bi bi-box-seam text-blue me-2"></i>Novo Pack
+                                para a Vitrine</h5>
                             <form method="POST" action="{{ url_for('admin_add_product') }}">
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <label class="form-label small text-secondary fw-bold">Nome do Pack</label>
-                                        <input type="text" name="name" class="form-control" placeholder="Ex: Extreme Latency Reduction Pack" required>
+                                        <input type="text" name="name" class="form-control"
+                                            placeholder="Ex: Extreme Latency Reduction Pack" required>
                                     </div>
                                     <div class="col-md-3">
-                                        <label class="form-label small text-secondary fw-bold">Preço de Venda (R$)</label>
-                                        <input type="number" step="0.01" name="price" class="form-control" placeholder="Ex: 29.90" required>
+                                        <label class="form-label small text-secondary fw-bold">Preço de Venda
+                                            (R$)</label>
+                                        <input type="number" step="0.01" name="price" class="form-control"
+                                            placeholder="Ex: 29.90" required>
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label small text-secondary fw-bold">Tag / Subtítulo</label>
-                                        <input type="text" name="tag" class="form-control" placeholder="Ex: CS2 & Valorant">
+                                        <input type="text" name="tag" class="form-control"
+                                            placeholder="Ex: CS2 & Valorant">
                                     </div>
                                     <div class="col-md-4">
-                                        <label class="form-label small text-secondary fw-bold">Arquivo de Download (.zip)</label>
-                                        <input type="text" name="download_file" class="form-control" placeholder="Ex: ultra_fps_pack.zip" required>
+                                        <label class="form-label small text-secondary fw-bold">Arquivo de Download
+                                            (.zip)</label>
+                                        <input type="text" name="download_file" class="form-control"
+                                            placeholder="Ex: ultra_fps_pack.zip" required>
                                     </div>
                                     <div class="col-md-4">
-                                        <label class="form-label small text-secondary fw-bold">Ganho Estimado de FPS</label>
-                                        <input type="text" name="fps_gain" class="form-control" placeholder="Ex: +50% FPS">
+                                        <label class="form-label small text-secondary fw-bold">Ganho Estimado de
+                                            FPS</label>
+                                        <input type="text" name="fps_gain" class="form-control"
+                                            placeholder="Ex: +50% FPS">
                                     </div>
                                     <div class="col-md-4">
-                                        <label class="form-label small text-secondary fw-bold">Redução de Latência</label>
-                                        <input type="text" name="latency_drop" class="form-control" placeholder="Ex: -30ms Delay">
+                                        <label class="form-label small text-secondary fw-bold">Redução de
+                                            Latência</label>
+                                        <input type="text" name="latency_drop" class="form-control"
+                                            placeholder="Ex: -30ms Delay">
                                     </div>
                                     <div class="col-12">
-                                        <label class="form-label small text-secondary fw-bold">Recursos e Benefícios (um por linha)</label>
-                                        <textarea name="features" rows="3" class="form-control" placeholder="CPU Core Unparker 100%&#10;Desativação de HPET&#10;Ponto de Restauração Seguro"></textarea>
+                                        <label class="form-label small text-secondary fw-bold">Recursos e Benefícios (um
+                                            por linha)</label>
+                                        <textarea name="features" rows="3" class="form-control"
+                                            placeholder="CPU Core Unparker 100%&#10;Desativação de HPET&#10;Ponto de Restauração Seguro"></textarea>
                                     </div>
                                     <div class="col-12 text-end">
                                         <button type="submit" class="btn btn-apex-primary px-4 py-2">
@@ -493,26 +589,39 @@
                                                 <strong class="text-white small">{{ p.name }}</strong>
                                             </div>
                                         </td>
-                                        <td><span class="badge bg-dark border border-secondary text-secondary" style="font-size: 0.72rem;">{{ p.tag }}</span></td>
-                                        <td><strong class="text-cyan">R$ {{ "%.2f"|format(p.price)|replace('.', ',') }}</strong></td>
+                                        <td><span class="badge bg-dark border border-secondary text-secondary"
+                                                style="font-size: 0.72rem;">{{ p.tag }}</span></td>
+                                        <td><strong class="text-cyan">R$ {{ "%.2f"|format(p.price)|replace('.', ',')
+                                                }}</strong></td>
                                         <td><code class="text-muted small">{{ p.download_file }}</code></td>
-                                        <td><span class="badge-fire" style="font-size: 0.68rem;">{{ p.fps_gain }}</span></td>
+                                        <td><span class="badge-fire" style="font-size: 0.68rem;">{{ p.fps_gain }}</span>
+                                        </td>
                                         <td>
                                             {% if p.active %}
-                                                <span class="badge bg-success-subtle text-success border border-success border-opacity-25">ATIVO</span>
+                                            <span
+                                                class="badge bg-success-subtle text-success border border-success border-opacity-25">ATIVO</span>
                                             {% else %}
-                                                <span class="badge bg-secondary text-muted">PAUSADO</span>
+                                            <span class="badge bg-secondary text-muted">PAUSADO</span>
                                             {% endif %}
                                         </td>
                                         <td>
                                             <div class="d-flex align-items-center gap-1">
-                                                <form method="POST" action="{{ url_for('admin_toggle_product', product_id=p.id) }}" class="d-inline">
-                                                    <button type="submit" class="btn btn-sm btn-outline-warning py-0 px-2" title="Pausar ou Ativar Pack na Vitrine">
+                                                <form method="POST"
+                                                    action="{{ url_for('admin_toggle_product', product_id=p.id) }}"
+                                                    class="d-inline">
+                                                    <button type="submit"
+                                                        class="btn btn-sm btn-outline-warning py-0 px-2"
+                                                        title="Pausar ou Ativar Pack na Vitrine">
                                                         <i class="bi bi-pause-fill"></i>
                                                     </button>
                                                 </form>
-                                                <form method="POST" action="{{ url_for('admin_delete_product', product_id=p.id) }}" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este pack?');">
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2" title="Excluir Pack">
+                                                <form method="POST"
+                                                    action="{{ url_for('admin_delete_product', product_id=p.id) }}"
+                                                    class="d-inline"
+                                                    onsubmit="return confirm('Tem certeza que deseja excluir este pack?');">
+                                                    <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger py-0 px-2"
+                                                        title="Excluir Pack">
                                                         <i class="bi bi-trash"></i>
                                                     </button>
                                                 </form>
@@ -533,15 +642,20 @@
                     <div class="row g-4">
                         <div class="col-lg-5">
                             <div class="glass-card p-4">
-                                <h5 class="text-white fw-bold mb-3"><i class="bi bi-plus-circle text-cyan me-2"></i>Criar Novo Cupom VIP</h5>
+                                <h5 class="text-white fw-bold mb-3"><i
+                                        class="bi bi-plus-circle text-cyan me-2"></i>Criar Novo Cupom VIP</h5>
                                 <form method="POST" action="{{ url_for('admin_add_coupon') }}">
                                     <div class="mb-3">
                                         <label class="form-label text-secondary small fw-bold">Código do Cupom</label>
-                                        <input type="text" name="code" class="form-control font-monospace text-uppercase" placeholder="EX: STREAMER30" required>
+                                        <input type="text" name="code"
+                                            class="form-control font-monospace text-uppercase"
+                                            placeholder="EX: STREAMER30" required>
                                     </div>
                                     <div class="mb-3">
-                                        <label class="form-label text-secondary small fw-bold">Desconto Percentual (%)</label>
-                                        <input type="number" name="discount" class="form-control" placeholder="Ex: 25" min="1" max="100" required>
+                                        <label class="form-label text-secondary small fw-bold">Desconto Percentual
+                                            (%)</label>
+                                        <input type="number" name="discount" class="form-control" placeholder="Ex: 25"
+                                            min="1" max="100" required>
                                     </div>
                                     <button type="submit" class="btn btn-apex-primary w-100 py-2">
                                         <i class="bi bi-tag-fill me-1"></i> Ativar Cupom na Loja
@@ -552,13 +666,15 @@
 
                         <div class="col-lg-7">
                             <div class="glass-card p-4">
-                                <h5 class="text-white fw-bold mb-3 border-bottom border-secondary border-opacity-50 pb-2">
+                                <h5
+                                    class="text-white fw-bold mb-3 border-bottom border-secondary border-opacity-50 pb-2">
                                     <i class="bi bi-ticket-detailed text-cyan me-2"></i> Cupons Ativos no Sistema
                                 </h5>
                                 <div class="table-responsive">
                                     <table class="table custom-gamer-table align-middle mb-0">
                                         <thead>
-                                            <tr class="text-secondary small border-bottom border-secondary border-opacity-50">
+                                            <tr
+                                                class="text-secondary small border-bottom border-secondary border-opacity-50">
                                                 <th>Código</th>
                                                 <th>Desconto</th>
                                                 <th>Status</th>
@@ -568,18 +684,24 @@
                                         <tbody>
                                             {% for c in coupons %}
                                             <tr class="border-bottom border-secondary border-opacity-25">
-                                                <td><strong class="text-warning font-monospace fs-6">{{ c.code }}</strong></td>
+                                                <td><strong class="text-warning font-monospace fs-6">{{ c.code
+                                                        }}</strong></td>
                                                 <td><span class="badge-fire">{{ c.discount_percent }}% OFF</span></td>
                                                 <td>
                                                     {% if c.active %}
-                                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25">ATIVO</span>
+                                                    <span
+                                                        class="badge bg-success-subtle text-success border border-success border-opacity-25">ATIVO</span>
                                                     {% else %}
-                                                        <span class="badge bg-secondary text-muted">INATIVO</span>
+                                                    <span class="badge bg-secondary text-muted">INATIVO</span>
                                                     {% endif %}
                                                 </td>
                                                 <td>
-                                                    <form method="POST" action="{{ url_for('admin_delete_coupon', coupon_id=c.id) }}" onsubmit="return confirm('Deseja excluir este cupom?');">
-                                                        <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2" title="Excluir Cupom">
+                                                    <form method="POST"
+                                                        action="{{ url_for('admin_delete_coupon', coupon_id=c.id) }}"
+                                                        onsubmit="return confirm('Deseja excluir este cupom?');">
+                                                        <button type="submit"
+                                                            class="btn btn-sm btn-outline-danger py-0 px-2"
+                                                            title="Excluir Cupom">
                                                             <i class="bi bi-trash"></i>
                                                         </button>
                                                     </form>
@@ -602,23 +724,32 @@
                         <!-- Card 1: Visualização do QR Code Ativo -->
                         <div class="col-lg-5">
                             <div class="glass-card p-4 text-center">
-                                <div class="d-flex align-items-center justify-content-between mb-3 border-bottom border-secondary border-opacity-50 pb-2">
-                                    <h5 class="text-white fw-bold mb-0"><i class="bi bi-qr-code text-success me-2"></i>QR Code Oficial</h5>
-                                    <span class="badge" style="background: #009ee3; color: #fff; font-size: 0.72rem; font-weight: 700;">MERCADO PAGO</span>
+                                <div
+                                    class="d-flex align-items-center justify-content-between mb-3 border-bottom border-secondary border-opacity-50 pb-2">
+                                    <h5 class="text-white fw-bold mb-0"><i
+                                            class="bi bi-qr-code text-success me-2"></i>QR Code Oficial</h5>
+                                    <span class="badge"
+                                        style="background: #009ee3; color: #fff; font-size: 0.72rem; font-weight: 700;">MERCADO
+                                        PAGO</span>
                                 </div>
 
-                                <div class="bg-white p-3 rounded shadow-sm d-inline-block my-2" style="border: 2px solid rgba(0, 158, 227, 0.4);">
-                                    <img src="{{ url_for('static', filename=pix_config.qr_image) }}" alt="QR Code PIX Mercado Pago" style="width: 150px; height: 150px; object-fit: contain;">
+                                <div class="bg-white p-3 rounded shadow-sm d-inline-block my-2"
+                                    style="border: 2px solid rgba(0, 158, 227, 0.4);">
+                                    <img src="{{ url_for('static', filename=pix_config.qr_image) }}"
+                                        alt="QR Code PIX Mercado Pago"
+                                        style="width: 150px; height: 150px; object-fit: contain;">
                                 </div>
 
-                                <div class="p-3 rounded mt-3 text-start small" style="background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08);">
+                                <div class="p-3 rounded mt-3 text-start small"
+                                    style="background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08);">
                                     <div class="d-flex justify-content-between mb-1">
                                         <span class="text-secondary">Titular da Conta:</span>
                                         <strong class="text-white">{{ pix_config.name }}</strong>
                                     </div>
                                     <div class="d-flex justify-content-between mb-1">
                                         <span class="text-secondary">Chave E-mail:</span>
-                                        <strong class="text-cyan font-monospace" id="adminPixKeyCopy">{{ pix_config.key }}</strong>
+                                        <strong class="text-cyan font-monospace" id="adminPixKeyCopy">{{ pix_config.key
+                                            }}</strong>
                                     </div>
                                     <div class="d-flex justify-content-between mb-1">
                                         <span class="text-secondary">Instituição:</span>
@@ -631,7 +762,8 @@
                                 </div>
 
                                 <div class="mt-3">
-                                    <button class="btn btn-sm btn-apex-outline w-100 py-1 btn-copy-clip" data-copy-target="adminPixKeyCopy">
+                                    <button class="btn btn-sm btn-apex-outline w-100 py-1 btn-copy-clip"
+                                        data-copy-target="adminPixKeyCopy">
                                         <i class="bi bi-copy me-1"></i> Copiar Chave PIX
                                     </button>
                                 </div>
@@ -641,30 +773,39 @@
                         <!-- Card 2: Formulário de Atualização do PIX -->
                         <div class="col-lg-7">
                             <div class="glass-card p-4">
-                                <h5 class="text-white fw-bold mb-3 border-bottom border-secondary border-opacity-50 pb-2">
+                                <h5
+                                    class="text-white fw-bold mb-3 border-bottom border-secondary border-opacity-50 pb-2">
                                     <i class="bi bi-sliders text-cyan me-2"></i> Alterar Dados de Recebimento PIX
                                 </h5>
                                 <p class="text-secondary small mb-3">
-                                    Altere a Chave PIX ou Nome do Beneficiário a qualquer momento. Os novos dados entrarão em vigor no checkout na mesma hora.
+                                    Altere a Chave PIX ou Nome do Beneficiário a qualquer momento. Os novos dados
+                                    entrarão em vigor no checkout na mesma hora.
                                 </p>
                                 <form method="POST" action="{{ url_for('admin_update_pix') }}">
                                     <div class="mb-3">
-                                        <label class="form-label text-secondary small fw-bold">Chave PIX (E-mail, Telefone, CPF ou Aleatória)</label>
-                                        <input type="text" name="pix_key" class="form-control" value="{{ pix_config.key }}" required>
+                                        <label class="form-label text-secondary small fw-bold">Chave PIX (E-mail,
+                                            Telefone, CPF ou Aleatória)</label>
+                                        <input type="text" name="pix_key" class="form-control"
+                                            value="{{ pix_config.key }}" required>
                                     </div>
                                     <div class="row g-2 mb-3">
                                         <div class="col-md-6">
-                                            <label class="form-label text-secondary small fw-bold">Nome do Titular / Beneficiário</label>
-                                            <input type="text" name="pix_name" class="form-control" value="{{ pix_config.name }}" required>
+                                            <label class="form-label text-secondary small fw-bold">Nome do Titular /
+                                                Beneficiário</label>
+                                            <input type="text" name="pix_name" class="form-control"
+                                                value="{{ pix_config.name }}" required>
                                         </div>
                                         <div class="col-md-6">
-                                            <label class="form-label text-secondary small fw-bold">Instituição / Banco</label>
-                                            <input type="text" name="pix_bank" class="form-control" value="{{ pix_config.bank }}" required>
+                                            <label class="form-label text-secondary small fw-bold">Instituição /
+                                                Banco</label>
+                                            <input type="text" name="pix_bank" class="form-control"
+                                                value="{{ pix_config.bank }}" required>
                                         </div>
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label text-secondary small fw-bold">Cidade da Conta</label>
-                                        <input type="text" name="pix_city" class="form-control" value="{{ pix_config.city }}" required>
+                                        <input type="text" name="pix_city" class="form-control"
+                                            value="{{ pix_config.city }}" required>
                                     </div>
                                     <button type="submit" class="btn btn-apex-primary py-2 px-4">
                                         <i class="bi bi-check2-circle me-1"></i> Salvar e Atualizar PIX da Loja
@@ -674,9 +815,13 @@
                                 <hr class="border-secondary border-opacity-50 my-3">
 
                                 <div class="p-3 rounded bg-black border border-secondary border-opacity-25 small">
-                                    <strong class="text-white d-block mb-1"><i class="bi bi-robot text-cyan me-1"></i> Robô de Confirmação Automática (Mercado Pago Webhook):</strong>
+                                    <strong class="text-white d-block mb-1"><i class="bi bi-robot text-cyan me-1"></i>
+                                        Robô de Confirmação Automática (Mercado Pago Webhook):</strong>
                                     <span class="text-secondary" style="font-size: 0.75rem;">
-                                        Endpoint ativo em <code>/webhook/mercadopago</code>. Para ativar a baixa 100% autônoma pelo Mercado Pago, basta configurar a variável <code>MERCADO_PAGO_ACCESS_TOKEN</code> no arquivo <code>.env</code> ou na Vercel.
+                                        Endpoint ativo em <code>/webhook/mercadopago</code>. Para ativar a baixa 100%
+                                        autônoma pelo Mercado Pago, basta configurar a variável
+                                        <code>MERCADO_PAGO_ACCESS_TOKEN</code> no arquivo <code>.env</code> ou na
+                                        Vercel.
                                     </span>
                                 </div>
                             </div>
@@ -689,14 +834,20 @@
                      ========================================== -->
                 <div class="tab-pane fade" id="adminUsers">
                     <div class="glass-card p-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-50 pb-2 flex-wrap gap-2">
+                        <div
+                            class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-50 pb-2 flex-wrap gap-2">
                             <div>
                                 <h5 class="text-white fw-bold mb-0">
-                                    <i class="bi bi-people-fill text-warning me-2"></i> Clientes Cadastrados & Nível de Fidelidade
+                                    <i class="bi bi-people-fill text-warning me-2"></i> Clientes Cadastrados & Nível de
+                                    Fidelidade
                                 </h5>
-                                <small class="text-secondary">Monitore o total gasto por cada gamer e gerencie permissões de acesso.</small>
+                                <small class="text-secondary">Monitore o total gasto por cada gamer e gerencie
+                                    permissões de acesso.</small>
                             </div>
-                            <input type="text" id="userSearchInput" class="form-control form-control-sm bg-dark border-secondary text-white" style="max-width: 240px;" placeholder="🔍 Filtrar clientes..." onkeyup="filterTable('userSearchInput', 'adminUsersTable')">
+                            <input type="text" id="userSearchInput"
+                                class="form-control form-control-sm bg-dark border-secondary text-white"
+                                style="max-width: 240px;" placeholder="🔍 Filtrar clientes..."
+                                onkeyup="filterTable('userSearchInput', 'adminUsersTable')">
                         </div>
 
                         <div class="table-responsive">
@@ -718,20 +869,29 @@
                                         <td><strong class="text-white small">{{ u.name }}</strong></td>
                                         <td><span class="text-secondary small font-monospace">{{ u.email }}</span></td>
                                         <td class="text-secondary small">{{ u.created_at | format_date }}</td>
-                                        <td><span class="badge bg-dark border border-secondary text-white">{{ u.orders_count }} pedido{{ 's' if u.orders_count != 1 else '' }}</span></td>
-                                        <td><strong class="text-cyan">R$ {{ "%.2f"|format(u.total_spent or 0)|replace('.', ',') }}</strong></td>
+                                        <td><span class="badge bg-dark border border-secondary text-white">{{
+                                                u.orders_count }} pedido{{ 's' if u.orders_count != 1 else '' }}</span>
+                                        </td>
+                                        <td><strong class="text-cyan">R$ {{ "%.2f"|format(u.total_spent or
+                                                0)|replace('.', ',') }}</strong></td>
                                         <td>
                                             {% if u.is_admin %}
-                                                <span class="badge bg-warning text-dark fw-bold" style="font-size: 0.68rem;">ADMINISTRADOR</span>
+                                            <span class="badge bg-warning text-dark fw-bold"
+                                                style="font-size: 0.68rem;">ADMINISTRADOR</span>
                                             {% elif u.orders_count > 0 %}
-                                                <span class="badge-fire" style="font-size: 0.68rem;">CLIENTE VIP 👑</span>
+                                            <span class="badge-fire" style="font-size: 0.68rem;">CLIENTE VIP 👑</span>
                                             {% else %}
-                                                <span class="badge bg-dark text-secondary border border-secondary" style="font-size: 0.68rem;">NOVO MEMBRO</span>
+                                            <span class="badge bg-dark text-secondary border border-secondary"
+                                                style="font-size: 0.68rem;">NOVO MEMBRO</span>
                                             {% endif %}
                                         </td>
                                         <td>
-                                            <form method="POST" action="{{ url_for('admin_toggle_admin', user_id=u.id) }}" class="d-inline" onsubmit="return confirm('Deseja alternar a permissão administrativa deste usuário?');">
-                                                <button type="submit" class="btn btn-sm btn-outline-secondary py-0 px-2" title="Tornar/Remover Admin">
+                                            <form method="POST"
+                                                action="{{ url_for('admin_toggle_admin', user_id=u.id) }}"
+                                                class="d-inline"
+                                                onsubmit="return confirm('Deseja alternar a permissão administrativa deste usuário?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-secondary py-0 px-2"
+                                                    title="Tornar/Remover Admin">
                                                     <i class="bi bi-shield-shaded"></i>
                                                 </button>
                                             </form>
@@ -751,7 +911,8 @@
                     <div class="row g-4">
                         <div class="col-md-6">
                             <div class="glass-card p-4 h-100">
-                                <h5 class="text-white fw-bold mb-3"><i class="bi bi-hdd-network-fill text-info me-2"></i>Infraestrutura & Nuvem</h5>
+                                <h5 class="text-white fw-bold mb-3"><i
+                                        class="bi bi-hdd-network-fill text-info me-2"></i>Infraestrutura & Nuvem</h5>
                                 <div class="d-flex flex-column gap-3">
                                     <div class="p-3 rounded bg-black border border-secondary border-opacity-50">
                                         <div class="d-flex justify-content-between mb-1">
@@ -768,13 +929,15 @@
                                         </div>
                                         <div class="d-flex justify-content-between">
                                             <span class="text-secondary small">Proteção Anti-Brute-Force & Leaks:</span>
-                                            <span class="text-success small fw-bold">Ativa (200+ senhas bloqueadas)</span>
+                                            <span class="text-success small fw-bold">Ativa (200+ senhas
+                                                bloqueadas)</span>
                                         </div>
                                     </div>
 
                                     <div class="p-3 rounded bg-black border border-secondary border-opacity-50">
                                         <strong class="text-white small d-block mb-2">Comandos do Servidor:</strong>
-                                        <form method="POST" action="{{ url_for('admin_clear_orders') }}" onsubmit="return confirm('ATENÇÃO: Deseja apagar o histórico de pedidos para zerar os testes?');">
+                                        <form method="POST" action="{{ url_for('admin_clear_orders') }}"
+                                            onsubmit="return confirm('ATENÇÃO: Deseja apagar o histórico de pedidos para zerar os testes?');">
                                             <button type="submit" class="btn btn-sm btn-outline-danger w-100 py-2">
                                                 <i class="bi bi-trash me-1"></i> Zerar Histórico de Pedidos de Teste
                                             </button>
@@ -786,24 +949,40 @@
 
                         <div class="col-md-6">
                             <div class="glass-card p-4 h-100">
-                                <h5 class="text-white fw-bold mb-3"><i class="bi bi-file-earmark-zip-fill text-warning me-2"></i>Integridade dos Downloads</h5>
-                                <p class="text-secondary small mb-3">Verificação em tempo real da existência física dos arquivos de download:</p>
+                                <h5 class="text-white fw-bold mb-3"><i
+                                        class="bi bi-file-earmark-zip-fill text-warning me-2"></i>Integridade dos
+                                    Downloads</h5>
+                                <p class="text-secondary small mb-3">Verificação em tempo real da existência física dos
+                                    arquivos de download:</p>
                                 <ul class="list-group list-group-flush bg-transparent">
-                                    <li class="list-group-item bg-transparent text-white small px-0 d-flex justify-content-between">
+                                    <li
+                                        class="list-group-item bg-transparent text-white small px-0 d-flex justify-content-between">
                                         <span><i class="bi bi-file-zip text-cyan me-1"></i> ultra_fps_pack.zip</span>
-                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25">24.8 MB &bull; OK</span>
+                                        <span
+                                            class="badge bg-success-subtle text-success border border-success border-opacity-25">24.8
+                                            MB &bull; OK</span>
                                     </li>
-                                    <li class="list-group-item bg-transparent text-white small px-0 d-flex justify-content-between">
-                                        <span><i class="bi bi-file-zip text-cyan me-1"></i> ultimate_extreme_suite.zip</span>
-                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25">48.2 MB &bull; OK</span>
+                                    <li
+                                        class="list-group-item bg-transparent text-white small px-0 d-flex justify-content-between">
+                                        <span><i class="bi bi-file-zip text-cyan me-1"></i>
+                                            ultimate_extreme_suite.zip</span>
+                                        <span
+                                            class="badge bg-success-subtle text-success border border-success border-opacity-25">48.2
+                                            MB &bull; OK</span>
                                     </li>
-                                    <li class="list-group-item bg-transparent text-white small px-0 d-flex justify-content-between">
+                                    <li
+                                        class="list-group-item bg-transparent text-white small px-0 d-flex justify-content-between">
                                         <span><i class="bi bi-file-zip text-cyan me-1"></i> starter_pack.zip</span>
-                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25">12.4 MB &bull; OK</span>
+                                        <span
+                                            class="badge bg-success-subtle text-success border border-success border-opacity-25">12.4
+                                            MB &bull; OK</span>
                                     </li>
-                                    <li class="list-group-item bg-transparent text-white small px-0 d-flex justify-content-between">
+                                    <li
+                                        class="list-group-item bg-transparent text-white small px-0 d-flex justify-content-between">
                                         <span><i class="bi bi-file-zip text-cyan me-1"></i> network_pro_pack.zip</span>
-                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25">15.1 MB &bull; OK</span>
+                                        <span
+                                            class="badge bg-success-subtle text-success border border-success border-opacity-25">15.1
+                                            MB &bull; OK</span>
                                     </li>
                                 </ul>
                             </div>
@@ -817,29 +996,29 @@
 </div>
 
 <script>
-// Relógio em Tempo Real (Horário de Brasília)
-function updateAdminClock() {
-    const clock = document.getElementById('adminLiveClock');
-    if (clock) {
-        const now = new Date();
-        clock.innerText = now.toLocaleTimeString('pt-BR') + ' BRT';
+    // Relógio em Tempo Real (Horário de Brasília)
+    function updateAdminClock() {
+        const clock = document.getElementById('adminLiveClock');
+        if (clock) {
+            const now = new Date();
+            clock.innerText = now.toLocaleTimeString('pt-BR') + ' BRT';
+        }
     }
-}
-setInterval(updateAdminClock, 1000);
-updateAdminClock();
+    setInterval(updateAdminClock, 1000);
+    updateAdminClock();
 
-// Mecanismo de Busca Dinâmica em Tempo Real para Qualquer Tabela do Admin
-function filterTable(inputId, tableId) {
-    const input = document.getElementById(inputId);
-    const filter = input ? input.value.toLowerCase() : '';
-    const table = document.getElementById(tableId);
-    if (!table) return;
-    const trs = table.getElementsByTagName('tr');
-    for (let i = 1; i < trs.length; i++) {
-        const tr = trs[i];
-        const text = tr.textContent.toLowerCase();
-        tr.style.display = text.includes(filter) ? '' : 'none';
+    // Mecanismo de Busca Dinâmica em Tempo Real para Qualquer Tabela do Admin
+    function filterTable(inputId, tableId) {
+        const input = document.getElementById(inputId);
+        const filter = input ? input.value.toLowerCase() : '';
+        const table = document.getElementById(tableId);
+        if (!table) return;
+        const trs = table.getElementsByTagName('tr');
+        for (let i = 1; i < trs.length; i++) {
+            const tr = trs[i];
+            const text = tr.textContent.toLowerCase();
+            tr.style.display = text.includes(filter) ? '' : 'none';
+        }
     }
-}
 </script>
 {% endblock %}

@@ -94,20 +94,49 @@
 
                             <div class="checkout-qr-box p-3 rounded-3 mb-3">
                                 <div class="d-flex flex-column flex-sm-row align-items-center gap-3 text-center text-sm-start pix-qr-container">
-                                    <div class="bg-white p-2 rounded shadow-sm text-center flex-shrink-0">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=00020126580014BR.GOV.BCB.PIX0136apexboost-pix-key-92819283742520400005303986540{{ total }}5802BR5920APEX%20BOOST%20LABS6009SAO%20PAULO62070503***6304" alt="QR Code PIX" class="img-fluid" style="width: 110px; height: 110px;">
+                                    <div class="bg-white p-2 rounded shadow-sm text-center flex-shrink-0" style="border: 2px solid rgba(0, 158, 227, 0.4);">
+                                        <img src="{{ url_for('static', filename=pix_config.qr_image) }}" alt="QR Code PIX Mercado Pago" class="img-fluid rounded" style="width: 125px; height: 125px; object-fit: contain;">
                                     </div>
                                     <div class="flex-grow-1 w-100">
-                                        <span class="badge-cyan mb-1 d-inline-block">CHAVE COPIA E COLA</span>
-                                        <p class="text-white small mb-2">Escaneie o QR Code ou copie o código PIX abaixo no app do seu banco:</p>
+                                        <div class="d-flex align-items-center gap-2 mb-2 justify-content-center justify-content-sm-start flex-wrap">
+                                            <span class="badge" style="background: #009ee3; color: #fff; font-weight: 700; font-size: 0.72rem; padding: 4px 8px;">
+                                                <i class="bi bi-shield-check me-1"></i> MERCADO PAGO
+                                            </span>
+                                            <span class="badge-cyan mb-0 d-inline-block" style="font-size: 0.72rem;">PIX OFICIAL</span>
+                                        </div>
+
+                                        <div class="p-2 rounded mb-2 text-start" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); font-size: 0.8rem;">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="text-secondary">Beneficiário:</span>
+                                                <strong class="text-white">{{ pix_config.name }}</strong>
+                                            </div>
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="text-secondary">Chave PIX (E-mail):</span>
+                                                <strong class="text-cyan font-monospace" id="pixKeyEmail">{{ pix_config.key }}</strong>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span class="text-secondary">Instituição:</span>
+                                                <span class="text-white fw-bold">{{ pix_config.bank }}</span>
+                                            </div>
+                                        </div>
+
+                                        <p class="text-white small mb-1" style="font-size: 0.78rem;">Escaneie o QR Code acima ou use o <strong>Código Copia e Cola</strong>:</p>
                                         
+                                        <!-- Input Copia e Cola -->
                                         <div class="input-group input-group-sm mb-2">
-                                            <input type="text" id="pixCopiaCola" class="form-control" readonly value="00020126580014BR.GOV.BCB.PIX0136apex-boost-digital-pay-9482103540{{ total }}5802BR5920APEX_BOOST_LABS">
-                                            <button class="btn btn-apex-primary btn-copy-clip" type="button" data-copy-target="pixCopiaCola">
-                                                <i class="bi bi-copy"></i> Copiar
+                                            <input type="text" id="pixCopiaCola" class="form-control font-monospace" style="font-size: 0.73rem;" readonly value="{{ pix_config.copia_e_cola }}">
+                                            <button class="btn btn-apex-primary btn-copy-clip" type="button" data-copy-target="pixCopiaCola" title="Copiar Código Copia e Cola">
+                                                <i class="bi bi-copy me-1"></i> Copiar Código
                                             </button>
                                         </div>
-                                        <small class="text-blue fw-semibold d-block"><i class="bi bi-lightning-fill"></i> Liberação imediata após a confirmação!</small>
+
+                                        <!-- Botão Copiar Chave E-mail -->
+                                        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                                            <button class="btn btn-sm btn-apex-outline py-1 px-2 btn-copy-clip" type="button" data-copy-target="pixKeyEmail" style="font-size: 0.75rem;">
+                                                <i class="bi bi-envelope me-1"></i> Copiar Chave E-mail
+                                            </button>
+                                            <small class="text-blue fw-semibold" style="font-size: 0.75rem;"><i class="bi bi-lightning-fill"></i> Liberação imediata após o pagamento!</small>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

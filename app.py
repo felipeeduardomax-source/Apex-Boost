@@ -33,6 +33,21 @@ app.config.update(
     DOWNLOAD_FOLDER=os.path.join(os.path.dirname(__file__), 'static', 'downloads')
 )
 
+# Configuração Oficial de Recebimento PIX (Mercado Pago)
+PIX_CONFIG = {
+    "key": "vitor2008bergamasco@gmail.com",
+    "key_type": "E-mail",
+    "name": "João Vitor",
+    "bank": "Mercado Pago",
+    "city": "São Paulo",
+    "copia_e_cola": "00020126510014br.gov.bcb.pix0129vitor2008bergamasco@gmail.com5204000053039865802BR5910Joao Vitor6009Sao Paulo62240520daqr211281969543745763042F5C",
+    "qr_image": "img/pix_qrcode.png"
+}
+
+@app.context_processor
+def inject_pix_config():
+    return {'pix_config': PIX_CONFIG}
+
 # Metadados de Versões e Changelogs Oficiais dos Packs
 PACK_METADATA = {
     "ultra_fps_pack.zip": {
